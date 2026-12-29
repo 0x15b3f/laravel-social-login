@@ -1,0 +1,50 @@
+{
+    "enabled": false,
+    "label": "GitHub",
+    "client_id": "${GITHUB_CLIENT_ID}",
+    "client_secret": "${GITHUB_CLIENT_SECRET}",
+    "scopes": [
+        "read:user",
+        "user:email"
+    ],
+    "authorize_url": "https://github.com/login/oauth/authorize",
+    "token_url": "https://github.com/login/oauth/access_token",
+    "userinfo_url": "https://api.github.com/user",
+    "token_auth": "client_secret_post",
+    "token_headers": {
+        "Accept": "application/json"
+    },
+    "pkce": true,
+    "userinfo": {
+        "method": "GET",
+        "headers": {
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28"
+        }
+    },
+    "email_fallback": {
+        "url": "https://api.github.com/user/emails",
+        "method": "GET",
+        "headers": {
+            "Accept": "application/vnd.github+json"
+        },
+        "pick": {
+            "primary": true,
+            "verified": true
+        }
+    },
+    "map": {
+        "id": "id",
+        "email": "email",
+        "name": "name",
+        "nickname": "login",
+        "avatar": "avatar_url",
+        "locale": "locale"
+    },
+    "phone": "unsupported",
+    "button": {
+        "label": "Continue with GitHub",
+        "icon": "github",
+        "color": "#24292F"
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "enabled": false,
+    "label": "GitLab",
+    "client_id": "${GITLAB_CLIENT_ID}",
+    "client_secret": "${GITLAB_CLIENT_SECRET}",
+    "scopes": [
+        "openid",
+        "profile",
+        "email"
+    ],
+    "discovery_url": "${GITLAB_URL:-https://gitlab.com}/.well-known/openid-configuration",
+    "authorize_url": "https://gitlab.com/oauth/authorize",
+    "token_url": "https://gitlab.com/oauth/token",
+    "userinfo_url": "https://gitlab.com/oauth/userinfo",
+    "issuer": "https://gitlab.com",
+    "jwks_uri": "https://gitlab.com/oauth/discovery/keys",
+    "token_auth": "client_secret_post",
+    "pkce": true,
+    "map": {
+        "id": "sub",
+        "email": "email",
+        "email_verified": "email_verified",
+        "name": "name",
+        "nickname": "nickname",
+        "avatar": "picture",
+        "locale": "locale"
+    },
+    "phone": "unsupported",
+    "button": {
+        "label": "Continue with GitLab",
+        "icon": "gitlab",
+        "color": "#FC6D26"
+    }
+}

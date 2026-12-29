@@ -1,0 +1,46 @@
+{
+    "enabled": false,
+    "label": "Apple",
+    "client_id": "${APPLE_CLIENT_ID}",
+    "client_secret": null,
+    "client_secret_jwt": {
+        "key_path": "${APPLE_KEY_PATH}",
+        "key_id": "${APPLE_KEY_ID}",
+        "team_id": "${APPLE_TEAM_ID}",
+        "audience": "https://appleid.apple.com",
+        "algorithm": "ES256",
+        "ttl": 3600
+    },
+    "redirect_uri": "${APPLE_REDIRECT_URI}",
+    "scopes": [
+        "name",
+        "email"
+    ],
+    "authorize_url": "https://appleid.apple.com/auth/authorize",
+    "token_url": "https://appleid.apple.com/auth/token",
+    "issuer": "https://appleid.apple.com",
+    "jwks_uri": "https://appleid.apple.com/auth/keys",
+    "response_mode": "form_post",
+    "token_auth": "client_secret_post",
+    "map_from_id_token": true,
+    "map": {
+        "id": "sub",
+        "email": "email",
+        "email_verified": "email_verified",
+        "locale": "locale"
+    },
+    "extra_user_params": {
+        "source": "user",
+        "map": {
+            "name": "name",
+            "first_name": "firstName",
+            "last_name": "lastName"
+        }
+    },
+    "phone": "unsupported",
+    "button": {
+        "label": "Continue with Apple",
+        "icon": "apple",
+        "color": "#000000"
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "enabled": false,
+    "label": "X",
+    "client_id": "${X_CLIENT_ID}",
+    "client_secret": "${X_CLIENT_SECRET}",
+    "scopes": [
+        "users.read",
+        "tweet.read",
+        "offline.access"
+    ],
+    "authorize_url": "https://x.com/i/oauth2/authorize",
+    "token_url": "https://api.x.com/2/oauth2/token",
+    "userinfo_url": "https://api.x.com/2/users/me?user.fields=profile_image_url,name,username,verified",
+    "token_auth": "client_secret_basic",
+    "pkce": true,
+    "userinfo": {
+        "method": "GET",
+        "headers": {
+            "Accept": "application/json"
+        }
+    },
+    "map": {
+        "id": "data.id",
+        "name": "data.name",
+        "nickname": "data.username",
+        "avatar": "data.profile_image_url"
+    },
+    "phone": "unsupported",
+    "button": {
+        "label": "Continue with X",
+        "icon": "x",
+        "color": "#000000"
+    }
+}

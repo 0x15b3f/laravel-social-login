@@ -1,0 +1,32 @@
+{
+    "enabled": false,
+    "label": "Discord",
+    "client_id": "${DISCORD_CLIENT_ID}",
+    "client_secret": "${DISCORD_CLIENT_SECRET}",
+    "scopes": [
+        "identify",
+        "email"
+    ],
+    "authorize_url": "https://discord.com/api/oauth2/authorize",
+    "token_url": "https://discord.com/api/oauth2/token",
+    "userinfo_url": "https://discord.com/api/oauth2/userinfo",
+    "issuer": "https://discord.com",
+    "jwks_uri": "https://discord.com/api/oauth2/keys",
+    "token_auth": "client_secret_post",
+    "pkce": true,
+    "map": {
+        "id": "sub",
+        "email": "email",
+        "email_verified": "email_verified",
+        "name": "name",
+        "nickname": "preferred_username",
+        "avatar": "picture",
+        "locale": "locale"
+    },
+    "phone": "unsupported",
+    "button": {
+        "label": "Continue with Discord",
+        "icon": "discord",
+        "color": "#5865F2"
+    }
+}

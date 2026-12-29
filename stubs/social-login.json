@@ -1,0 +1,391 @@
+{
+    "$schema": "https://raw.githubusercontent.com/0x15b3f/laravel-social-login/main/schema/social-login.schema.json",
+    "settings": {
+        "routes": {
+            "enabled": true,
+            "prefix": "auth",
+            "middleware": [
+                "web"
+            ],
+            "after_login": "/dashboard",
+            "after_failure": "/login"
+        },
+        "api": {
+            "enabled": true,
+            "prefix": "api/social",
+            "middleware": [
+                "api"
+            ],
+            "profile_by_token": false
+        },
+        "http": {
+            "timeout": 15,
+            "connect_timeout": 5,
+            "retries": 1,
+            "user_agent": "laravel-social-login/1.0"
+        },
+        "security": {
+            "state_ttl": 600,
+            "session_key": "social-login",
+            "allow_http_redirect_uri": false,
+            "allowed_redirect_hosts": []
+        },
+        "profile": {
+            "require": [
+                "email"
+            ]
+        },
+        "identities": {
+            "enabled": false,
+            "table": "social_identities",
+            "store_tokens": false,
+            "users": {
+                "model": "App\\Models\\User",
+                "create": true,
+                "link_by_email": false,
+                "fill": {
+                    "name": "name",
+                    "email": "email",
+                    "avatar": "avatar_url"
+                }
+            }
+        }
+    },
+    "providers": {
+        "google": {
+            "enabled": false,
+            "label": "Google",
+            "client_id": "${GOOGLE_CLIENT_ID}",
+            "client_secret": "${GOOGLE_CLIENT_SECRET}",
+            "scopes": [
+                "openid",
+                "email",
+                "profile"
+            ],
+            "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
+            "token_url": "https://oauth2.googleapis.com/token",
+            "userinfo_url": "https://openidconnect.googleapis.com/v1/userinfo",
+            "issuer": "https://accounts.google.com",
+            "jwks_uri": "https://www.googleapis.com/oauth2/v3/certs",
+            "pkce": true,
+            "authorize_params": {
+                "prompt": "select_account"
+            },
+            "map": {
+                "id": "sub",
+                "email": "email",
+                "email_verified": "email_verified",
+                "name": "name",
+                "first_name": "given_name",
+                "last_name": "family_name",
+                "avatar": "picture",
+                "locale": "locale"
+            },
+            "phone": "unsupported",
+            "button": {
+                "label": "Continue with Google",
+                "icon": "google",
+                "color": "#4285F4"
+            }
+        },
+        "facebook": {
+            "enabled": false,
+            "label": "Facebook",
+            "client_id": "${FACEBOOK_CLIENT_ID}",
+            "client_secret": "${FACEBOOK_CLIENT_SECRET}",
+            "scopes": [
+                "email",
+                "public_profile"
+            ],
+            "graph_version": "v25.0",
+            "authorize_url": "https://www.facebook.com/v25.0/dialog/oauth",
+            "token_url": "https://graph.facebook.com/v25.0/oauth/access_token",
+            "userinfo_url": "https://graph.facebook.com/v25.0/me?fields=id,name,email,first_name,last_name,picture.type(large),locale",
+            "response_mode": "query",
+            "token_auth": "client_secret_post",
+            "map": {
+                "id": "id",
+                "email": "email",
+                "name": "name",
+                "first_name": "first_name",
+                "last_name": "last_name",
+                "avatar": "picture.data.url",
+                "locale": "locale"
+            },
+            "phone": "unsupported",
+            "button": {
+                "label": "Continue with Facebook",
+                "icon": "facebook",
+                "color": "#1877F2"
+            }
+        },
+        "github": {
+            "enabled": false,
+            "label": "GitHub",
+            "client_id": "${GITHUB_CLIENT_ID}",
+            "client_secret": "${GITHUB_CLIENT_SECRET}",
+            "scopes": [
+                "read:user",
+                "user:email"
+            ],
+            "authorize_url": "https://github.com/login/oauth/authorize",
+            "token_url": "https://github.com/login/oauth/access_token",
+            "userinfo_url": "https://api.github.com/user",
+            "token_auth": "client_secret_post",
+            "token_headers": {
+                "Accept": "application/json"
+            },
+            "pkce": true,
+            "userinfo": {
+                "method": "GET",
+                "headers": {
+                    "Accept": "application/vnd.github+json",
+                    "X-GitHub-Api-Version": "2022-11-28"
+                }
+            },
+            "email_fallback": {
+                "url": "https://api.github.com/user/emails",
+                "method": "GET",
+                "headers": {
+                    "Accept": "application/vnd.github+json"
+                },
+                "pick": {
+                    "primary": true,
+                    "verified": true
+                }
+            },
+            "map": {
+                "id": "id",
+                "email": "email",
+                "name": "name",
+                "nickname": "login",
+                "avatar": "avatar_url",
+                "locale": "locale"
+            },
+            "phone": "unsupported",
+            "button": {
+                "label": "Continue with GitHub",
+                "icon": "github",
+                "color": "#24292F"
+            }
+        },
+        "linkedin": {
+            "enabled": false,
+            "label": "LinkedIn",
+            "client_id": "${LINKEDIN_CLIENT_ID}",
+            "client_secret": "${LINKEDIN_CLIENT_SECRET}",
+            "scopes": [
+                "openid",
+                "profile",
+                "email"
+            ],
+            "authorize_url": "https://www.linkedin.com/oauth/v2/authorization",
+            "token_url": "https://www.linkedin.com/oauth/v2/accessToken",
+            "userinfo_url": "https://api.linkedin.com/v2/userinfo",
+            "issuer": "https://www.linkedin.com/oauth",
+            "jwks_uri": "https://www.linkedin.com/oauth/openid/jwks",
+            "token_auth": "client_secret_post",
+            "pkce": true,
+            "map": {
+                "id": "sub",
+                "email": "email",
+                "email_verified": "email_verified",
+                "name": "name",
+                "first_name": "given_name",
+                "last_name": "family_name",
+                "avatar": "picture",
+                "locale": "locale"
+            },
+            "phone": "unsupported",
+            "button": {
+                "label": "Continue with LinkedIn",
+                "icon": "linkedin",
+                "color": "#0A66C2"
+            }
+        },
+        "apple": {
+            "enabled": false,
+            "label": "Apple",
+            "client_id": "${APPLE_CLIENT_ID}",
+            "client_secret": null,
+            "client_secret_jwt": {
+                "key_path": "${APPLE_KEY_PATH}",
+                "key_id": "${APPLE_KEY_ID}",
+                "team_id": "${APPLE_TEAM_ID}",
+                "audience": "https://appleid.apple.com",
+                "algorithm": "ES256",
+                "ttl": 3600
+            },
+            "redirect_uri": "${APPLE_REDIRECT_URI}",
+            "scopes": [
+                "name",
+                "email"
+            ],
+            "authorize_url": "https://appleid.apple.com/auth/authorize",
+            "token_url": "https://appleid.apple.com/auth/token",
+            "issuer": "https://appleid.apple.com",
+            "jwks_uri": "https://appleid.apple.com/auth/keys",
+            "response_mode": "form_post",
+            "token_auth": "client_secret_post",
+            "map_from_id_token": true,
+            "map": {
+                "id": "sub",
+                "email": "email",
+                "email_verified": "email_verified",
+                "locale": "locale"
+            },
+            "extra_user_params": {
+                "source": "user",
+                "map": {
+                    "name": "name",
+                    "first_name": "firstName",
+                    "last_name": "lastName"
+                }
+            },
+            "phone": "unsupported",
+            "button": {
+                "label": "Continue with Apple",
+                "icon": "apple",
+                "color": "#000000"
+            }
+        },
+        "microsoft": {
+            "enabled": false,
+            "label": "Microsoft",
+            "client_id": "${MICROSOFT_CLIENT_ID}",
+            "client_secret": "${MICROSOFT_CLIENT_SECRET}",
+            "scopes": [
+                "openid",
+                "profile",
+                "email",
+                "User.Read"
+            ],
+            "discovery_url": "https://login.microsoftonline.com/${MICROSOFT_TENANT:-common}/v2.0/.well-known/openid-configuration",
+            "authorize_url": "https://login.microsoftonline.com/${MICROSOFT_TENANT:-common}/oauth2/v2.0/authorize",
+            "token_url": "https://login.microsoftonline.com/${MICROSOFT_TENANT:-common}/oauth2/v2.0/token",
+            "userinfo_url": "https://graph.microsoft.com/oidc/userinfo",
+            "issuer": "https://login.microsoftonline.com/${MICROSOFT_TENANT:-common}/v2.0",
+            "jwks_uri": "https://login.microsoftonline.com/${MICROSOFT_TENANT:-common}/discovery/v2.0/keys",
+            "token_auth": "client_secret_post",
+            "pkce": true,
+            "map": {
+                "id": "sub",
+                "email": "email",
+                "email_fallback_field": "preferred_username",
+                "name": "name",
+                "locale": "locale"
+            },
+            "phone": {
+                "field": "mobilePhone",
+                "verified": false,
+                "source": "graph",
+                "url": "https://graph.microsoft.com/v1.0/me"
+            },
+            "button": {
+                "label": "Continue with Microsoft",
+                "icon": "microsoft",
+                "color": "#2F2F2F"
+            }
+        },
+        "x": {
+            "enabled": false,
+            "label": "X",
+            "client_id": "${X_CLIENT_ID}",
+            "client_secret": "${X_CLIENT_SECRET}",
+            "scopes": [
+                "users.read",
+                "tweet.read",
+                "offline.access"
+            ],
+            "authorize_url": "https://x.com/i/oauth2/authorize",
+            "token_url": "https://api.x.com/2/oauth2/token",
+            "userinfo_url": "https://api.x.com/2/users/me?user.fields=profile_image_url,name,username,verified",
+            "token_auth": "client_secret_basic",
+            "pkce": true,
+            "userinfo": {
+                "method": "GET",
+                "headers": {
+                    "Accept": "application/json"
+                }
+            },
+            "map": {
+                "id": "data.id",
+                "name": "data.name",
+                "nickname": "data.username",
+                "avatar": "data.profile_image_url"
+            },
+            "phone": "unsupported",
+            "button": {
+                "label": "Continue with X",
+                "icon": "x",
+                "color": "#000000"
+            }
+        },
+        "gitlab": {
+            "enabled": false,
+            "label": "GitLab",
+            "client_id": "${GITLAB_CLIENT_ID}",
+            "client_secret": "${GITLAB_CLIENT_SECRET}",
+            "scopes": [
+                "openid",
+                "profile",
+                "email"
+            ],
+            "discovery_url": "${GITLAB_URL:-https://gitlab.com}/.well-known/openid-configuration",
+            "authorize_url": "https://gitlab.com/oauth/authorize",
+            "token_url": "https://gitlab.com/oauth/token",
+            "userinfo_url": "https://gitlab.com/oauth/userinfo",
+            "issuer": "https://gitlab.com",
+            "jwks_uri": "https://gitlab.com/oauth/discovery/keys",
+            "token_auth": "client_secret_post",
+            "pkce": true,
+            "map": {
+                "id": "sub",
+                "email": "email",
+                "email_verified": "email_verified",
+                "name": "name",
+                "nickname": "nickname",
+                "avatar": "picture",
+                "locale": "locale"
+            },
+            "phone": "unsupported",
+            "button": {
+                "label": "Continue with GitLab",
+                "icon": "gitlab",
+                "color": "#FC6D26"
+            }
+        },
+        "discord": {
+            "enabled": false,
+            "label": "Discord",
+            "client_id": "${DISCORD_CLIENT_ID}",
+            "client_secret": "${DISCORD_CLIENT_SECRET}",
+            "scopes": [
+                "identify",
+                "email"
+            ],
+            "authorize_url": "https://discord.com/api/oauth2/authorize",
+            "token_url": "https://discord.com/api/oauth2/token",
+            "userinfo_url": "https://discord.com/api/oauth2/userinfo",
+            "issuer": "https://discord.com",
+            "jwks_uri": "https://discord.com/api/oauth2/keys",
+            "token_auth": "client_secret_post",
+            "pkce": true,
+            "map": {
+                "id": "sub",
+                "email": "email",
+                "email_verified": "email_verified",
+                "name": "name",
+                "nickname": "preferred_username",
+                "avatar": "picture",
+                "locale": "locale"
+            },
+            "phone": "unsupported",
+            "button": {
+                "label": "Continue with Discord",
+                "icon": "discord",
+                "color": "#5865F2"
+            }
+        }
+    }
+}

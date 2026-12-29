@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>laravel-social-login: API specification</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <style type="text/css">@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Carlito, "Noto Sans Arabic", sans-serif; font-size: 10.6pt; line-height: 1.55; color: #1b1b1b; margin: 0; }
+h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 6pt 0; letter-spacing: -0.01em; color: #101010; }
+h1 + p { color: #555; font-size: 10pt; }
+h2 { font-size: 14pt; margin: 22pt 0 6pt; padding-bottom: 3pt; border-bottom: 0.6pt solid #d9d9d2; color: #101010; page-break-after: avoid; }
+h3 { font-size: 11.6pt; margin: 14pt 0 4pt; color: #1f1f1f; page-break-after: avoid; }
+h1 + p, h2 + p, h3 + p { margin-top: 4pt; }
+p { margin: 5pt 0; }
+ul, ol { margin: 5pt 0 5pt 0; padding-left: 16pt; }
+li { margin: 2.5pt 0; }
+a { color: #1a4f8a; text-decoration: none; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #f3f3ef; padding: 0.5pt 2.5pt; border-radius: 2pt; color: #23231f; }
+pre { background: #f7f7f4; border-left: 2.5pt solid #cfcfc6; padding: 7pt 9pt; margin: 7pt 0; overflow: visible; page-break-inside: auto; }
+pre code { background: none; padding: 0; font-size: 7.5pt; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 8.8pt; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th { text-align: left; background: #f0f0ea; font-weight: 600; }
+th, td { border: 0.5pt solid #dcdcd4; padding: 3.5pt 5pt; vertical-align: top; }
+td code, th code { font-size: 8pt; background: none; padding: 0; }
+hr { border: none; border-top: 0.5pt solid #e2e2da; margin: 16pt 0; }
+strong { font-weight: 600; }
+.ar { direction: rtl; text-align: right; font-family: "Noto Sans Arabic", Carlito, sans-serif; font-size: 10.2pt; line-height: 1.85; }
+.ar code { font-family: "DejaVu Sans Mono", monospace; direction: ltr; unicode-bidi: embed; }
+blockquote { margin: 6pt 0; padding-left: 8pt; border-left: 2pt solid #e0e0d8; color: #444; }
+</style>
+</head>
+<body>
+<h1 id="laravel-social-login-api-specification">laravel-social-login: API specification</h1>
+<p>Status: draft for review. Nothing is built, pushed or published until this is approved.</p>
+<p>Package: <code>0x15b3f/laravel-social-login</code> · namespace <code>SocialLogin\</code> · Laravel 11 / 12 · PHP 8.2+</p>
+<hr />
+<h2 id="الخلاصة-بالعربي">الخلاصة بالعربي</h2>
+<div class="ar" dir="rtl">
+<p>باكدج لارافيل للدخول الاجتماعي، زي <code>laravel-egypt-payments</code> بالظبط في الشكل: محرّك واحد، ومزوّدين وراه، واختبارات، وREADME صادق بيقول الناقص.</p>
+<ul>
+<li><strong>كل حاجة بتتظبط من ملف JSON واحد</strong>: كل مزوّد له <code>enabled: true/false</code> وبياناته. تشغيل مزوّد أو إيقافه، أو إضافة مزوّد جديد، مش محتاج تلمس كود.</li>
+<li><strong>مزوّدين جاهزين</strong>: google, facebook, github, linkedin, apple, microsoft, x, gitlab, discord، كل واحد فيهم بعنواناته الحقيقية ومشاكله الخاصة متعالجة.</li>
+<li><strong>مزوّد جديد</strong> = كائن جديد في الـJSON بعنواناته. لو المزوّد OAuth2 أو OpenID عادي، خلاص، مش محتاج كود.</li>
+<li><strong>بروفايل واحد موحّد</strong>: الاسم، الإيميل (وهل المزوّد متأكد منه)، الصورة، اللغة، الموبايل، كل حاجة بصيغة واحدة مهما كان المزوّد، والبيانات الخام محفوظة جانبًا.</li>
+<li><strong>الموبايل</strong>: لازم أكون صريح: جوجل وفيسبوك وأبل وإكس وجيتهب ولينكدإن ودي سكورد وجيتلاب مش بيرجّعوا رقم موبايل. مايكروسوفت بس بيرجّع أحيانًا وفاضي كتير. فالحقل موجود، و<code>null</code> حالة عادية، والخطوة اللي بعدها مكتوبة (تطلبه من المستخدم).</li>
+<li><strong>API جاهز</strong>: routes بترجّع JSON فيها البروفايل كامل، وكمان مسار للتطبيقات (Flutter) بياخد الكود ويرجّع نفس الشكل.</li>
+<li><strong>مزوّد مقفول = مش موجود خالص</strong>: مفيش route، مفيش زرار، مش ظاهر في لستة المزوّدين، والرابط بيرجّع 404 عادي.</li>
+</ul>
+</div>
+<hr />
+<h2 id="what-this-package-is">1. What this package is</h2>
+<p>One Laravel package that turns any set of OAuth 2.0 / OpenID Connect providers into a single login API, where every provider is a JSON entry, not a class.</p>
+<p>Three promises:</p>
+<ol type="1">
+<li><strong>The JSON is the control panel.</strong> <code>enabled</code>, credentials, scopes, endpoints, and how each provider’s payload maps into a user are all in one file. Turning a provider on or off, or adding one, is a file edit.</li>
+<li><strong>One profile shape.</strong> Every provider is normalised into one <code>SocialProfile</code> object before your app sees it. Your controllers never branch on the provider name.</li>
+<li><strong>Honest about what each provider gives.</strong> No invented fields. A field the provider does not return is <code>null</code> and is listed in <code>missing</code>, and the README says which provider returns what.</li>
+</ol>
+<p>What it does not do (stated now, repeated in the README):</p>
+<ul>
+<li>It does not store or refresh tokens for you unless you turn on the optional identities table.</li>
+<li>It does not send SMS or verify phone numbers. It tells you the provider did not give one.</li>
+<li>It does not merge accounts silently. Linking a social identity to an existing user is an explicit decision in config, off by default.</li>
+<li>It does not replace provider SDKs for calling their APIs (posting to X, uploading to Drive). It gets a user logged in and hands you the provider access token.</li>
+<li>It does not handle OAuth 1.0 providers (old Twitter) or non-standard flows (Telegram’s hash, WhatsApp). Those need a driver class; the README says so.</li>
+</ul>
+<hr />
+<h2 id="install-and-the-files-it-adds">2. Install and the files it adds</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="ex">composer</span> require 0x15b3f/laravel-social-login</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true"></a><span class="ex">php</span> artisan vendor:publish --tag=social-login-config</span></code></pre></div>
+<p><code>config/social-login.php</code> is four lines. It only says where the JSON is:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true"></a><span class="kw">return</span> <span class="ot">[</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true"></a>    <span class="st">&#39;path&#39;</span>  =&gt; env<span class="ot">(</span><span class="st">&#39;SOCIAL_LOGIN_FILE&#39;</span><span class="ot">,</span> config_path<span class="ot">(</span><span class="st">&#39;social-login.json&#39;</span><span class="ot">)),</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true"></a>    <span class="st">&#39;cache&#39;</span> =&gt; env<span class="ot">(</span><span class="st">&#39;SOCIAL_LOGIN_CACHE&#39;</span><span class="ot">,</span> <span class="kw">true</span><span class="ot">),</span>   <span class="co">// cache the parsed file in production</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true"></a><span class="ot">];</span></span></code></pre></div>
+<p>Everything else lives in <code>config/social-login.json</code>, published next to it:</p>
+<pre><code>config/
+  social-login.php            # points at the JSON, nothing else
+  social-login.json           # the control panel: settings + every provider</code></pre>
+<p>Package layout:</p>
+<pre><code>config/social-login.php
+stubs/social-login.json              # what vendor:publish copies
+resources/providers/*.json           # built-in defaults for the 9 providers
+routes/web.php                       # one redirect + one callback route per enabled provider
+routes/api.php                       # the JSON API, only when api.enabled
+src/Contracts/                       # Provider, ProfileMapper, TokenValidator
+src/Data/                            # SocialProfile, SocialTokens, SocialResult, ProviderInfo
+src/Engine/                          # AuthorizationCodeFlow, Pkce, StateStore, JwksCache
+src/Providers/                       # JsonProvider (the one generic driver) + AppleJwtSecret
+src/Http/Controllers/                # RedirectController, CallbackController, ApiController
+src/Events/                          # LoginSucceeded, LoginFailed
+src/Exceptions/
+src/Console/CheckCommand.php
+tests/
+README.md
+README.ar.md</code></pre>
+<p>The 9 providers ship as package defaults in <code>resources/providers/*.json</code>. Your <code>config/social-login.json</code> is deep-merged <strong>on top</strong> of them, and your file wins on every key you set. That means:</p>
+<ul>
+<li>The published JSON already contains all 9 entries with their real endpoints and <code>${ENV}</code> credentials, so you can read and edit them.</li>
+<li>If a provider’s endpoint changes, a package update fixes the default, and any key you did not override picks up the fix.</li>
+<li>A provider you add yourself exists only in your file. Nothing in the package knows about it, and it still works.</li>
+</ul>
+<hr />
+<h2 id="the-json-file-settings-block">3. The JSON file: settings block</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true"></a>  <span class="dt">&quot;$schema&quot;</span><span class="fu">:</span> <span class="st">&quot;https://raw.githubusercontent.com/0x15b3f/laravel-social-login/main/schema/social-login.schema.json&quot;</span><span class="fu">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true"></a>  <span class="dt">&quot;settings&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true"></a>    <span class="dt">&quot;routes&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true"></a>      <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true"></a>      <span class="dt">&quot;prefix&quot;</span><span class="fu">:</span> <span class="st">&quot;auth&quot;</span><span class="fu">,</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true"></a>      <span class="dt">&quot;middleware&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;web&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true"></a>      <span class="dt">&quot;after_login&quot;</span><span class="fu">:</span> <span class="st">&quot;/dashboard&quot;</span><span class="fu">,</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true"></a>      <span class="dt">&quot;after_failure&quot;</span><span class="fu">:</span> <span class="st">&quot;/login&quot;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true"></a>    <span class="fu">},</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true"></a>    <span class="dt">&quot;api&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true"></a>      <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true"></a>      <span class="dt">&quot;prefix&quot;</span><span class="fu">:</span> <span class="st">&quot;api/social&quot;</span><span class="fu">,</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true"></a>      <span class="dt">&quot;middleware&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;api&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true"></a>      <span class="dt">&quot;profile_by_token&quot;</span><span class="fu">:</span> <span class="kw">false</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true"></a>    <span class="fu">},</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true"></a>    <span class="dt">&quot;http&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true"></a>      <span class="dt">&quot;timeout&quot;</span><span class="fu">:</span> <span class="dv">15</span><span class="fu">,</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true"></a>      <span class="dt">&quot;connect_timeout&quot;</span><span class="fu">:</span> <span class="dv">5</span><span class="fu">,</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true"></a>      <span class="dt">&quot;retries&quot;</span><span class="fu">:</span> <span class="dv">1</span><span class="fu">,</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true"></a>      <span class="dt">&quot;user_agent&quot;</span><span class="fu">:</span> <span class="st">&quot;laravel-social-login/1.0&quot;</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true"></a>    <span class="fu">},</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true"></a>    <span class="dt">&quot;security&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true"></a>      <span class="dt">&quot;state_ttl&quot;</span><span class="fu">:</span> <span class="dv">600</span><span class="fu">,</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true"></a>      <span class="dt">&quot;session_key&quot;</span><span class="fu">:</span> <span class="st">&quot;social-login&quot;</span><span class="fu">,</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true"></a>      <span class="dt">&quot;allow_http_redirect_uri&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true"></a>      <span class="dt">&quot;allowed_redirect_hosts&quot;</span><span class="fu">:</span> <span class="ot">[]</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true"></a>    <span class="fu">},</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true"></a>    <span class="dt">&quot;profile&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true"></a>      <span class="dt">&quot;require&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;email&quot;</span><span class="ot">]</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true"></a>    <span class="fu">}</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true"></a>  <span class="dt">&quot;providers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true"></a>    <span class="dt">&quot;google&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;...&quot;</span><span class="fu">:</span> <span class="st">&quot;see section 5&quot;</span> <span class="fu">}</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true"></a>  <span class="fu">}</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>settings.routes.enabled</code></td>
+<td><code>true</code></td>
+<td>Register the web routes at all. <code>false</code> = package registers no routes.</td>
+</tr>
+<tr class="even">
+<td><code>settings.routes.prefix</code></td>
+<td><code>auth</code></td>
+<td>Routes become <code>GET /auth/{provider}/redirect</code> and <code>GET</code>/<code>POST /auth/{provider}/callback</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>settings.routes.middleware</code></td>
+<td><code>[&quot;web&quot;]</code></td>
+<td>Session middleware must be present: state and PKCE live in the session.</td>
+</tr>
+<tr class="even">
+<td><code>settings.routes.after_login</code></td>
+<td><code>/</code></td>
+<td>Where the browser lands after a successful web callback.</td>
+</tr>
+<tr class="odd">
+<td><code>settings.routes.after_failure</code></td>
+<td><code>/login</code></td>
+<td>Where it lands on a failed callback, with the error flashed to <code>social_login_error</code>.</td>
+</tr>
+<tr class="even">
+<td><code>settings.api.enabled</code></td>
+<td><code>false</code></td>
+<td>Register the JSON API in section 9.</td>
+</tr>
+<tr class="odd">
+<td><code>settings.api.profile_by_token</code></td>
+<td><code>false</code></td>
+<td>Adds <code>GET {prefix}/{provider}/profile</code>, which accepts a provider access token. Off by default: it makes your server a proxy for that provider’s user endpoint.</td>
+</tr>
+<tr class="even">
+<td><code>settings.security.state_ttl</code></td>
+<td><code>600</code></td>
+<td>Seconds a state value stays valid, and the lifetime of the PKCE verifier.</td>
+</tr>
+<tr class="odd">
+<td><code>settings.security.allow_http_redirect_uri</code></td>
+<td><code>false</code></td>
+<td>Allow <code>http://</code> redirect URIs. Only for local development.</td>
+</tr>
+<tr class="even">
+<td><code>settings.security.allowed_redirect_hosts</code></td>
+<td><code>[]</code></td>
+<td>When non-empty, <code>redirect_uri</code> in any provider must have one of these hosts.</td>
+</tr>
+<tr class="odd">
+<td><code>settings.profile.require</code></td>
+<td><code>[&quot;email&quot;]</code></td>
+<td>Fields your app cannot work without. Anything missing lands in <code>profile.missing</code> instead of throwing.</td>
+</tr>
+</tbody>
+</table>
+<p>A provider’s <code>enabled</code> is the only switch that decides whether it exists. A provider entry with <code>&quot;enabled&quot;: false</code> produces no route, no button, no API entry, and no config validation error even if its credentials are empty.</p>
+<hr />
+<h2 id="a-provider-entry-every-key">4. A provider entry: every key</h2>
+<p>One object per provider under <code>providers</code>. Only <code>enabled</code> and the endpoint fields matter for the engine to run; the rest have defaults.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Google&quot;</span><span class="fu">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${GOOGLE_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="st">&quot;${GOOGLE_CLIENT_SECRET}&quot;</span><span class="fu">,</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true"></a>  <span class="dt">&quot;redirect_uri&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;openid&quot;</span><span class="ot">,</span> <span class="st">&quot;email&quot;</span><span class="ot">,</span> <span class="st">&quot;profile&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://accounts.google.com/o/oauth2/v2/auth&quot;</span><span class="fu">,</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://oauth2.googleapis.com/token&quot;</span><span class="fu">,</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true"></a>  <span class="dt">&quot;userinfo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://openidconnect.googleapis.com/v1/userinfo&quot;</span><span class="fu">,</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true"></a>  <span class="dt">&quot;issuer&quot;</span><span class="fu">:</span> <span class="st">&quot;https://accounts.google.com&quot;</span><span class="fu">,</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true"></a>  <span class="dt">&quot;jwks_uri&quot;</span><span class="fu">:</span> <span class="st">&quot;https://www.googleapis.com/oauth2/v3/certs&quot;</span><span class="fu">,</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true"></a>  <span class="dt">&quot;response_mode&quot;</span><span class="fu">:</span> <span class="st">&quot;query&quot;</span><span class="fu">,</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true"></a>  <span class="dt">&quot;token_auth&quot;</span><span class="fu">:</span> <span class="st">&quot;client_secret_post&quot;</span><span class="fu">,</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true"></a>  <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true"></a>  <span class="dt">&quot;authorize_params&quot;</span><span class="fu">:</span> <span class="fu">{},</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true"></a>  <span class="dt">&quot;token_params&quot;</span><span class="fu">:</span> <span class="fu">{},</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true"></a>  <span class="dt">&quot;userinfo&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;method&quot;</span><span class="fu">:</span> <span class="st">&quot;GET&quot;</span><span class="fu">,</span> <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{}</span> <span class="fu">},</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;sub&quot;</span><span class="fu">,</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true"></a>    <span class="dt">&quot;email_verified&quot;</span><span class="fu">:</span> <span class="st">&quot;email_verified&quot;</span><span class="fu">,</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;name&quot;</span><span class="fu">,</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true"></a>    <span class="dt">&quot;nickname&quot;</span><span class="fu">:</span> <span class="st">&quot;preferred_username&quot;</span><span class="fu">,</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true"></a>    <span class="dt">&quot;avatar&quot;</span><span class="fu">:</span> <span class="st">&quot;picture&quot;</span><span class="fu">,</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true"></a>    <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;locale&quot;</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;unsupported&quot;</span><span class="fu">,</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true"></a>  <span class="dt">&quot;require&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;email&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true"></a>  <span class="dt">&quot;button&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Continue with Google&quot;</span><span class="fu">,</span> <span class="dt">&quot;icon&quot;</span><span class="fu">:</span> <span class="st">&quot;google&quot;</span><span class="fu">,</span> <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;#4285F4&quot;</span> <span class="fu">}</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+<col style="width: 25%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Required</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>enabled</code></td>
+<td>yes</td>
+<td><code>false</code></td>
+<td>The switch. <code>false</code> = the provider does not exist anywhere.</td>
+</tr>
+<tr class="even">
+<td><code>label</code></td>
+<td>no</td>
+<td>provider key, title-cased</td>
+<td>Human name in buttons and API output.</td>
+</tr>
+<tr class="odd">
+<td><code>client_id</code></td>
+<td>when enabled</td>
+<td>none</td>
+<td>Supports <code>${ENV}</code> and <code>${ENV:-fallback}</code> placeholders.</td>
+</tr>
+<tr class="even">
+<td><code>client_secret</code></td>
+<td>when enabled</td>
+<td>none</td>
+<td>Same. Not needed when <code>token_auth</code> is <code>none</code> (public PKCE client).</td>
+</tr>
+<tr class="odd">
+<td><code>redirect_uri</code></td>
+<td>no</td>
+<td><code>route(&#39;social-login.{provider}.callback&#39;)</code></td>
+<td>Absolute URL registered with the provider. Must be <code>https://</code> unless <code>allow_http_redirect_uri</code>.</td>
+</tr>
+<tr class="even">
+<td><code>scopes</code></td>
+<td>no</td>
+<td><code>[]</code></td>
+<td>Sent space-separated in <code>scope</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>authorize_url</code>, <code>token_url</code></td>
+<td>when enabled</td>
+<td>none</td>
+<td>Real endpoints, taken from the provider’s own discovery document or docs.</td>
+</tr>
+<tr class="even">
+<td><code>userinfo_url</code></td>
+<td>no</td>
+<td><code>null</code></td>
+<td>Omit for providers that only give an <code>id_token</code> (Apple).</td>
+</tr>
+<tr class="odd">
+<td><code>issuer</code>, <code>jwks_uri</code></td>
+<td>for OIDC</td>
+<td><code>null</code></td>
+<td>Used to validate the <code>id_token</code>. Without <code>jwks_uri</code>, an <code>id_token</code> is decoded but not trusted, and <code>trust_id_token</code> must be <code>false</code>.</td>
+</tr>
+<tr class="even">
+<td><code>discovery_url</code></td>
+<td>no</td>
+<td><code>null</code></td>
+<td>When set, endpoints are read from the provider’s discovery document at runtime and cached for 24h. Any endpoint you set explicitly wins over discovery.</td>
+</tr>
+<tr class="odd">
+<td><code>response_mode</code></td>
+<td>no</td>
+<td><code>query</code></td>
+<td><code>query</code> or <code>form_post</code>. <code>form_post</code> makes the callback a <code>POST</code> (Apple).</td>
+</tr>
+<tr class="even">
+<td><code>token_auth</code></td>
+<td>no</td>
+<td><code>client_secret_post</code></td>
+<td>How the token request authenticates: <code>client_secret_post</code>, <code>client_secret_basic</code>, <code>none</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>client_secret_jwt</code></td>
+<td>for Apple</td>
+<td><code>null</code></td>
+<td>Object: <code>key_path</code>, <code>key_id</code>, <code>team_id</code>, <code>audience</code>, <code>ttl</code>, <code>algorithm</code>. The engine signs a short-lived JWT and sends it as <code>client_secret</code>.</td>
+</tr>
+<tr class="even">
+<td><code>pkce</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Generate <code>code_verifier</code> / <code>code_challenge</code> (S256) and send it. Required by X, recommended everywhere.</td>
+</tr>
+<tr class="odd">
+<td><code>authorize_params</code></td>
+<td>no</td>
+<td><code>{}</code></td>
+<td>Extra query params, e.g. <code>{&quot;prompt&quot;: &quot;select_account&quot;}</code>.</td>
+</tr>
+<tr class="even">
+<td><code>token_params</code></td>
+<td>no</td>
+<td><code>{}</code></td>
+<td>Extra body params for the token request.</td>
+</tr>
+<tr class="odd">
+<td><code>token_headers</code></td>
+<td>no</td>
+<td><code>{}</code></td>
+<td>Extra headers for the token request (GitHub needs <code>Accept: application/json</code>).</td>
+</tr>
+<tr class="even">
+<td><code>trust_id_token</code></td>
+<td>no</td>
+<td><code>true</code> when <code>jwks_uri</code> is set</td>
+<td>Whether a decoded <code>id_token</code> may be used as a trusted source of claims. Must be <code>false</code> for a provider with no <code>jwks_uri</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>userinfo</code></td>
+<td>no</td>
+<td><code>{&quot;method&quot;:&quot;GET&quot;}</code></td>
+<td><code>method</code>, <code>headers</code>, <code>body</code> for the profile request.</td>
+</tr>
+<tr class="even">
+<td><code>map</code></td>
+<td>yes</td>
+<td>none</td>
+<td>Dot paths from the provider payload into the profile fields. See section 7.</td>
+</tr>
+<tr class="odd">
+<td><code>map_from_id_token</code></td>
+<td>no</td>
+<td><code>false</code></td>
+<td>Take mapped fields from the validated <code>id_token</code> claims instead of the userinfo response.</td>
+</tr>
+<tr class="even">
+<td><code>email_fallback</code></td>
+<td>no</td>
+<td><code>null</code></td>
+<td>A second request when the first payload has no email (GitHub). See section 5.</td>
+</tr>
+<tr class="odd">
+<td><code>phone</code></td>
+<td>no</td>
+<td><code>unsupported</code></td>
+<td><code>unsupported</code>, <code>optional</code> or <code>required</code>, and how to read it: <code>{&quot;field&quot;: &quot;mobilePhone&quot;, &quot;verified&quot;: false}</code>. Section 7 covers which providers can.</td>
+</tr>
+<tr class="even">
+<td><code>require</code></td>
+<td>no</td>
+<td>inherits <code>settings.profile.require</code></td>
+<td>Per-provider override of required fields.</td>
+</tr>
+<tr class="odd">
+<td><code>extra_user_params</code></td>
+<td>no</td>
+<td><code>{}</code></td>
+<td>Where the provider puts data outside the token response, e.g. Apple’s <code>user</code> form field on first consent.</td>
+</tr>
+<tr class="even">
+<td><code>button</code></td>
+<td>no</td>
+<td><code>{label, icon, color}</code></td>
+<td>What <code>SocialLogin::buttons()</code> returns. A provider with <code>&quot;button&quot;: false</code> is enabled in the API but hidden from the Blade buttons.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Secret placeholders.</strong> Any string value may contain <code>${NAME}</code> or <code>${NAME:-fallback}</code>. They resolve from <code>$_ENV</code> / <code>getenv()</code> when the file is parsed. The JSON never holds a real secret, so it is safe to commit. A placeholder that resolves to empty leaves the value <code>null</code>; the provider is then “enabled but misconfigured”, which <code>social-login:check</code> reports and which fails loudly at login time with <code>MissingCredentialsException</code> instead of sending an empty <code>client_id</code> to the provider.</p>
+<p><strong>Merge rule.</strong> Your file is deep-merged over the package default for the same key: objects merge key by key, lists and scalars replace. <code>&quot;scopes&quot;: [&quot;email&quot;]</code> in your file replaces the default list completely; it is not appended.</p>
+<hr />
+<h2 id="the-nine-providers">5. The nine providers</h2>
+<p>Endpoints below were checked against each provider’s live discovery document or docs on 29 December 2026. Where a provider versions its API, the version is a JSON key you can bump without touching code.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Provider</th>
+<th>Protocol</th>
+<th><code>token_auth</code></th>
+<th>PKCE</th>
+<th>Callback</th>
+<th>Phone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>google</td>
+<td>OIDC</td>
+<td><code>client_secret_post</code></td>
+<td>optional</td>
+<td>GET</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>facebook</td>
+<td>OAuth2 + Graph</td>
+<td><code>client_secret_post</code></td>
+<td>no</td>
+<td>GET</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>github</td>
+<td>OAuth2</td>
+<td><code>client_secret_post</code></td>
+<td>optional</td>
+<td>GET</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>linkedin</td>
+<td>OIDC</td>
+<td><code>client_secret_post</code></td>
+<td>optional</td>
+<td>GET</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>apple</td>
+<td>OIDC</td>
+<td><code>client_secret_jwt</code></td>
+<td>no</td>
+<td><strong>POST</strong> (<code>form_post</code>)</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>microsoft</td>
+<td>OIDC</td>
+<td><code>client_secret_post</code></td>
+<td>optional</td>
+<td>GET</td>
+<td>sometimes, often empty</td>
+</tr>
+<tr class="odd">
+<td>x</td>
+<td>OAuth2</td>
+<td><code>client_secret_basic</code></td>
+<td><strong>required</strong></td>
+<td>GET</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>gitlab</td>
+<td>OIDC</td>
+<td><code>client_secret_post</code></td>
+<td>optional</td>
+<td>GET</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>discord</td>
+<td>OIDC</td>
+<td><code>client_secret_post</code></td>
+<td>optional</td>
+<td>GET</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<h3 id="google">5.1 google</h3>
+<p>Endpoints from <code>https://accounts.google.com/.well-known/openid-configuration</code>. Quirks: <code>email_verified</code> is a real boolean and worth checking; <code>hd</code> restricts to a Workspace domain; <code>prompt=select_account</code> stops silent re-login when a user has several accounts.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true"></a><span class="er">&quot;google&quot;:</span> <span class="fu">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Google&quot;</span><span class="fu">,</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${GOOGLE_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="st">&quot;${GOOGLE_CLIENT_SECRET}&quot;</span><span class="fu">,</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;openid&quot;</span><span class="ot">,</span> <span class="st">&quot;email&quot;</span><span class="ot">,</span> <span class="st">&quot;profile&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://accounts.google.com/o/oauth2/v2/auth&quot;</span><span class="fu">,</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://oauth2.googleapis.com/token&quot;</span><span class="fu">,</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true"></a>  <span class="dt">&quot;userinfo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://openidconnect.googleapis.com/v1/userinfo&quot;</span><span class="fu">,</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true"></a>  <span class="dt">&quot;issuer&quot;</span><span class="fu">:</span> <span class="st">&quot;https://accounts.google.com&quot;</span><span class="fu">,</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true"></a>  <span class="dt">&quot;jwks_uri&quot;</span><span class="fu">:</span> <span class="st">&quot;https://www.googleapis.com/oauth2/v3/certs&quot;</span><span class="fu">,</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true"></a>  <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true"></a>  <span class="dt">&quot;authorize_params&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;prompt&quot;</span><span class="fu">:</span> <span class="st">&quot;select_account&quot;</span> <span class="fu">},</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;sub&quot;</span><span class="fu">,</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true"></a>    <span class="dt">&quot;email_verified&quot;</span><span class="fu">:</span> <span class="st">&quot;email_verified&quot;</span><span class="fu">,</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;name&quot;</span><span class="fu">,</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true"></a>    <span class="dt">&quot;first_name&quot;</span><span class="fu">:</span> <span class="st">&quot;given_name&quot;</span><span class="fu">,</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true"></a>    <span class="dt">&quot;last_name&quot;</span><span class="fu">:</span> <span class="st">&quot;family_name&quot;</span><span class="fu">,</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true"></a>    <span class="dt">&quot;avatar&quot;</span><span class="fu">:</span> <span class="st">&quot;picture&quot;</span><span class="fu">,</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true"></a>    <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;locale&quot;</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;unsupported&quot;</span><span class="fu">,</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true"></a>  <span class="dt">&quot;button&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Continue with Google&quot;</span><span class="fu">,</span> <span class="dt">&quot;icon&quot;</span><span class="fu">:</span> <span class="st">&quot;google&quot;</span><span class="fu">,</span> <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;#4285F4&quot;</span> <span class="fu">}</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="facebook">5.2 facebook</h3>
+<p>No OpenID Connect. Graph API version is a JSON key (<code>base_url</code> holds it) so bumping it is a file edit; current versions are v25.0 (supported until July 2028) through v27.0, and v25.0 is the default here for a long support window. Quirks: <strong>email can be absent</strong> (account registered with a phone number only, or the user declined the email permission) and that is not an error; the <code>picture</code> field is a nested object, so the map uses a dot path; <code>fields</code> must be requested explicitly.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true"></a><span class="er">&quot;facebook&quot;:</span> <span class="fu">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Facebook&quot;</span><span class="fu">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${FACEBOOK_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="st">&quot;${FACEBOOK_CLIENT_SECRET}&quot;</span><span class="fu">,</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;email&quot;</span><span class="ot">,</span> <span class="st">&quot;public_profile&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true"></a>  <span class="dt">&quot;graph_version&quot;</span><span class="fu">:</span> <span class="st">&quot;v25.0&quot;</span><span class="fu">,</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://www.facebook.com/v25.0/dialog/oauth&quot;</span><span class="fu">,</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://graph.facebook.com/v25.0/oauth/access_token&quot;</span><span class="fu">,</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true"></a>  <span class="dt">&quot;userinfo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://graph.facebook.com/v25.0/me?fields=id,name,email,first_name,last_name,picture.type(large),locale&quot;</span><span class="fu">,</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true"></a>  <span class="dt">&quot;response_mode&quot;</span><span class="fu">:</span> <span class="st">&quot;query&quot;</span><span class="fu">,</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true"></a>  <span class="dt">&quot;token_auth&quot;</span><span class="fu">:</span> <span class="st">&quot;client_secret_post&quot;</span><span class="fu">,</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;id&quot;</span><span class="fu">,</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;name&quot;</span><span class="fu">,</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true"></a>    <span class="dt">&quot;first_name&quot;</span><span class="fu">:</span> <span class="st">&quot;first_name&quot;</span><span class="fu">,</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true"></a>    <span class="dt">&quot;last_name&quot;</span><span class="fu">:</span> <span class="st">&quot;last_name&quot;</span><span class="fu">,</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true"></a>    <span class="dt">&quot;avatar&quot;</span><span class="fu">:</span> <span class="st">&quot;picture.data.url&quot;</span><span class="fu">,</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true"></a>    <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;locale&quot;</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;unsupported&quot;</span><span class="fu">,</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true"></a>  <span class="dt">&quot;button&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Continue with Facebook&quot;</span><span class="fu">,</span> <span class="dt">&quot;icon&quot;</span><span class="fu">:</span> <span class="st">&quot;facebook&quot;</span><span class="fu">,</span> <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;#1877F2&quot;</span> <span class="fu">}</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<p>Facebook never returns a phone number to a normal app: the old <code>user_mobile_phone</code> permission is gone, and no permission in the current Login permission set returns one.</p>
+<h3 id="github">5.3 github</h3>
+<p>No OpenID Connect. Two quirks that break naive implementations: the token endpoint answers <strong>form-encoded</strong> unless you send <code>Accept: application/json</code>, and <code>/user</code> returns <code>&quot;email&quot;: null</code> when the user keeps their email private, which is common. The fix is a second call to <code>/user/emails</code> with the <code>user:email</code> scope, and <code>email_fallback</code> below is exactly that.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true"></a><span class="er">&quot;github&quot;:</span> <span class="fu">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;GitHub&quot;</span><span class="fu">,</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${GITHUB_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="st">&quot;${GITHUB_CLIENT_SECRET}&quot;</span><span class="fu">,</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;read:user&quot;</span><span class="ot">,</span> <span class="st">&quot;user:email&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://github.com/login/oauth/authorize&quot;</span><span class="fu">,</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://github.com/login/oauth/access_token&quot;</span><span class="fu">,</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true"></a>  <span class="dt">&quot;userinfo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://api.github.com/user&quot;</span><span class="fu">,</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true"></a>  <span class="dt">&quot;token_auth&quot;</span><span class="fu">:</span> <span class="st">&quot;client_secret_post&quot;</span><span class="fu">,</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true"></a>  <span class="dt">&quot;token_headers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;Accept&quot;</span><span class="fu">:</span> <span class="st">&quot;application/json&quot;</span> <span class="fu">},</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true"></a>  <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true"></a>  <span class="dt">&quot;userinfo&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true"></a>    <span class="dt">&quot;method&quot;</span><span class="fu">:</span> <span class="st">&quot;GET&quot;</span><span class="fu">,</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true"></a>    <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;Accept&quot;</span><span class="fu">:</span> <span class="st">&quot;application/vnd.github+json&quot;</span><span class="fu">,</span> <span class="dt">&quot;X-GitHub-Api-Version&quot;</span><span class="fu">:</span> <span class="st">&quot;2022-11-28&quot;</span> <span class="fu">}</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true"></a>  <span class="dt">&quot;email_fallback&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true"></a>    <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://api.github.com/user/emails&quot;</span><span class="fu">,</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true"></a>    <span class="dt">&quot;method&quot;</span><span class="fu">:</span> <span class="st">&quot;GET&quot;</span><span class="fu">,</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true"></a>    <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;Accept&quot;</span><span class="fu">:</span> <span class="st">&quot;application/vnd.github+json&quot;</span> <span class="fu">},</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true"></a>    <span class="dt">&quot;pick&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;primary&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span> <span class="dt">&quot;verified&quot;</span><span class="fu">:</span> <span class="kw">true</span> <span class="fu">}</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;id&quot;</span><span class="fu">,</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;name&quot;</span><span class="fu">,</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true"></a>    <span class="dt">&quot;nickname&quot;</span><span class="fu">:</span> <span class="st">&quot;login&quot;</span><span class="fu">,</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true"></a>    <span class="dt">&quot;avatar&quot;</span><span class="fu">:</span> <span class="st">&quot;avatar_url&quot;</span><span class="fu">,</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true"></a>    <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;locale&quot;</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;unsupported&quot;</span><span class="fu">,</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true"></a>  <span class="dt">&quot;button&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Continue with GitHub&quot;</span><span class="fu">,</span> <span class="dt">&quot;icon&quot;</span><span class="fu">:</span> <span class="st">&quot;github&quot;</span><span class="fu">,</span> <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;#24292F&quot;</span> <span class="fu">}</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>email_fallback</code> runs only when the mapped email is <code>null</code>. <code>pick</code> selects from the returned list: the engine takes the entry matching every flag, then falls back to any verified entry, then <code>null</code>. It never picks an unverified address.</p>
+<p>GitHub note for the README: from 5 January 2027, newly registered OAuth apps only issue <strong>expiring</strong> user tokens (8 hours) with a refresh token. The engine supports <code>refresh_token</code>, and the README says to store it.</p>
+<h3 id="linkedin">5.4 linkedin</h3>
+<p>LinkedIn now has real OpenID Connect: <code>https://www.linkedin.com/oauth/v2/authorization</code>, <code>https://www.linkedin.com/oauth/v2/accessToken</code>, userinfo at <code>https://api.linkedin.com/v2/userinfo</code>, issuer <code>https://www.linkedin.com/oauth</code>. Quirk: the app must have the <strong>Sign In with LinkedIn using OpenID Connect</strong> product added in the developer portal, or the <code>openid profile email</code> scopes are rejected with <code>unauthorized_scope_error</code>. The README says so in the setup steps, because the error message does not.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true"></a><span class="er">&quot;linkedin&quot;:</span> <span class="fu">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;LinkedIn&quot;</span><span class="fu">,</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${LINKEDIN_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="st">&quot;${LINKEDIN_CLIENT_SECRET}&quot;</span><span class="fu">,</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;openid&quot;</span><span class="ot">,</span> <span class="st">&quot;profile&quot;</span><span class="ot">,</span> <span class="st">&quot;email&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://www.linkedin.com/oauth/v2/authorization&quot;</span><span class="fu">,</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://www.linkedin.com/oauth/v2/accessToken&quot;</span><span class="fu">,</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true"></a>  <span class="dt">&quot;userinfo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://api.linkedin.com/v2/userinfo&quot;</span><span class="fu">,</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true"></a>  <span class="dt">&quot;issuer&quot;</span><span class="fu">:</span> <span class="st">&quot;https://www.linkedin.com/oauth&quot;</span><span class="fu">,</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true"></a>  <span class="dt">&quot;jwks_uri&quot;</span><span class="fu">:</span> <span class="st">&quot;https://www.linkedin.com/oauth/openid/jwks&quot;</span><span class="fu">,</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true"></a>  <span class="dt">&quot;token_auth&quot;</span><span class="fu">:</span> <span class="st">&quot;client_secret_post&quot;</span><span class="fu">,</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true"></a>  <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;sub&quot;</span><span class="fu">,</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true"></a>    <span class="dt">&quot;email_verified&quot;</span><span class="fu">:</span> <span class="st">&quot;email_verified&quot;</span><span class="fu">,</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;name&quot;</span><span class="fu">,</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true"></a>    <span class="dt">&quot;first_name&quot;</span><span class="fu">:</span> <span class="st">&quot;given_name&quot;</span><span class="fu">,</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true"></a>    <span class="dt">&quot;last_name&quot;</span><span class="fu">:</span> <span class="st">&quot;family_name&quot;</span><span class="fu">,</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true"></a>    <span class="dt">&quot;avatar&quot;</span><span class="fu">:</span> <span class="st">&quot;picture&quot;</span><span class="fu">,</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true"></a>    <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;locale&quot;</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;unsupported&quot;</span><span class="fu">,</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true"></a>  <span class="dt">&quot;button&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Continue with LinkedIn&quot;</span><span class="fu">,</span> <span class="dt">&quot;icon&quot;</span><span class="fu">:</span> <span class="st">&quot;linkedin&quot;</span><span class="fu">,</span> <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;#0A66C2&quot;</span> <span class="fu">}</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="apple">5.5 apple</h3>
+<p>Sign in with Apple is the one provider that is not a normal OAuth2 client, and the package handles all four differences so your app does not:</p>
+<ol type="1">
+<li><strong>Callback is a form POST.</strong> <code>response_mode=form_post</code>; Apple posts <code>code</code>, <code>state</code>, <code>id_token</code> and, on the very first authorization only, a <code>user</code> JSON string with the name and email. The route accepts <code>POST</code>, and <code>extra_user_params</code> tells the engine to read that field on first login.</li>
+<li><strong><code>client_secret</code> is a JWT, not a string.</strong> It is ES256-signed with your <code>.p8</code> key. <code>client_secret_jwt</code> builds it, caches it, and refreshes it before <code>ttl</code> expires (Apple caps the lifetime at six months; the default here is one hour).</li>
+<li><strong>No userinfo endpoint.</strong> Everything comes from the <code>id_token</code>, so <code>map_from_id_token</code> is <code>true</code> and the <code>id_token</code> is always validated against Apple’s keys.</li>
+<li><strong>The name is only sent once, ever.</strong> If your app does not save it on the first login, it is gone. The spec’s answer: <code>extra_user_params</code> merges it into the profile, and the README says to persist the profile on first login.</li>
+</ol>
+<p>Apple also hides real emails behind <code>@privaterelay.appleid.com</code> unless the user chooses to share. <code>email_verified</code> is <code>&quot;true&quot;</code> as a string, so the mapper casts it.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true"></a><span class="er">&quot;apple&quot;:</span> <span class="fu">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Apple&quot;</span><span class="fu">,</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${APPLE_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true"></a>  <span class="dt">&quot;client_secret_jwt&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true"></a>    <span class="dt">&quot;key_path&quot;</span><span class="fu">:</span> <span class="st">&quot;${APPLE_KEY_PATH}&quot;</span><span class="fu">,</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true"></a>    <span class="dt">&quot;key_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${APPLE_KEY_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true"></a>    <span class="dt">&quot;team_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${APPLE_TEAM_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true"></a>    <span class="dt">&quot;audience&quot;</span><span class="fu">:</span> <span class="st">&quot;https://appleid.apple.com&quot;</span><span class="fu">,</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true"></a>    <span class="dt">&quot;algorithm&quot;</span><span class="fu">:</span> <span class="st">&quot;ES256&quot;</span><span class="fu">,</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true"></a>    <span class="dt">&quot;ttl&quot;</span><span class="fu">:</span> <span class="dv">3600</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true"></a>  <span class="dt">&quot;redirect_uri&quot;</span><span class="fu">:</span> <span class="st">&quot;${APPLE_REDIRECT_URI}&quot;</span><span class="fu">,</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;name&quot;</span><span class="ot">,</span> <span class="st">&quot;email&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://appleid.apple.com/auth/authorize&quot;</span><span class="fu">,</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://appleid.apple.com/auth/token&quot;</span><span class="fu">,</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true"></a>  <span class="dt">&quot;issuer&quot;</span><span class="fu">:</span> <span class="st">&quot;https://appleid.apple.com&quot;</span><span class="fu">,</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true"></a>  <span class="dt">&quot;jwks_uri&quot;</span><span class="fu">:</span> <span class="st">&quot;https://appleid.apple.com/auth/keys&quot;</span><span class="fu">,</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true"></a>  <span class="dt">&quot;response_mode&quot;</span><span class="fu">:</span> <span class="st">&quot;form_post&quot;</span><span class="fu">,</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true"></a>  <span class="dt">&quot;token_auth&quot;</span><span class="fu">:</span> <span class="st">&quot;client_secret_post&quot;</span><span class="fu">,</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true"></a>  <span class="dt">&quot;map_from_id_token&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;sub&quot;</span><span class="fu">,</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true"></a>    <span class="dt">&quot;email_verified&quot;</span><span class="fu">:</span> <span class="st">&quot;email_verified&quot;</span><span class="fu">,</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true"></a>    <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;locale&quot;</span></span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true"></a>  <span class="dt">&quot;extra_user_params&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;source&quot;</span><span class="fu">:</span> <span class="st">&quot;user&quot;</span><span class="fu">,</span> <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;name&quot;</span><span class="fu">,</span> <span class="dt">&quot;first_name&quot;</span><span class="fu">:</span> <span class="st">&quot;firstName&quot;</span><span class="fu">,</span> <span class="dt">&quot;last_name&quot;</span><span class="fu">:</span> <span class="st">&quot;lastName&quot;</span> <span class="fu">}</span> <span class="fu">},</span></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;unsupported&quot;</span><span class="fu">,</span></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true"></a>  <span class="dt">&quot;button&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Continue with Apple&quot;</span><span class="fu">,</span> <span class="dt">&quot;icon&quot;</span><span class="fu">:</span> <span class="st">&quot;apple&quot;</span><span class="fu">,</span> <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;#000000&quot;</span> <span class="fu">}</span></span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>${APPLE_KEY_PATH}</code> is a filesystem path to the <code>.p8</code> file, not the key contents, so the key never sits in the JSON. <code>client_id</code> is the Services ID for web.</p>
+<h3 id="microsoft">5.6 microsoft</h3>
+<p>Multi-tenant by default: the tenant appears in every URL as <code>${MICROSOFT_TENANT:-common}</code>, so switching to <code>organizations</code>, <code>consumers</code> or a tenant GUID is one environment variable and no code. Endpoints come from the tenant’s discovery document when <code>discovery_url</code> is set; the defaults below are the <code>common</code> ones.</p>
+<p>Two quirks: the <code>email</code> claim is <strong>often missing</strong> for personal accounts and for tenants that do not expose it, so the map falls back to <code>preferred_username</code>; and a phone number is available only through Microsoft Graph with the <code>User.Read</code> scope, where <code>mobilePhone</code> is frequently <code>null</code> even when the account has a phone on file.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true"></a><span class="er">&quot;microsoft&quot;:</span> <span class="fu">{</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Microsoft&quot;</span><span class="fu">,</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${MICROSOFT_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="st">&quot;${MICROSOFT_CLIENT_SECRET}&quot;</span><span class="fu">,</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;openid&quot;</span><span class="ot">,</span> <span class="st">&quot;profile&quot;</span><span class="ot">,</span> <span class="st">&quot;email&quot;</span><span class="ot">,</span> <span class="st">&quot;User.Read&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true"></a>  <span class="dt">&quot;discovery_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://login.microsoftonline.com/${MICROSOFT_TENANT:-common}/v2.0/.well-known/openid-configuration&quot;</span><span class="fu">,</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://login.microsoftonline.com/${MICROSOFT_TENANT:-common}/oauth2/v2.0/authorize&quot;</span><span class="fu">,</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://login.microsoftonline.com/${MICROSOFT_TENANT:-common}/oauth2/v2.0/token&quot;</span><span class="fu">,</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true"></a>  <span class="dt">&quot;userinfo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://graph.microsoft.com/oidc/userinfo&quot;</span><span class="fu">,</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true"></a>  <span class="dt">&quot;issuer&quot;</span><span class="fu">:</span> <span class="st">&quot;https://login.microsoftonline.com/${MICROSOFT_TENANT:-common}/v2.0&quot;</span><span class="fu">,</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true"></a>  <span class="dt">&quot;jwks_uri&quot;</span><span class="fu">:</span> <span class="st">&quot;https://login.microsoftonline.com/${MICROSOFT_TENANT:-common}/discovery/v2.0/keys&quot;</span><span class="fu">,</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true"></a>  <span class="dt">&quot;token_auth&quot;</span><span class="fu">:</span> <span class="st">&quot;client_secret_post&quot;</span><span class="fu">,</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true"></a>  <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;sub&quot;</span><span class="fu">,</span></span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true"></a>    <span class="dt">&quot;email_fallback_field&quot;</span><span class="fu">:</span> <span class="st">&quot;preferred_username&quot;</span><span class="fu">,</span></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;name&quot;</span><span class="fu">,</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true"></a>    <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;locale&quot;</span></span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;field&quot;</span><span class="fu">:</span> <span class="st">&quot;mobilePhone&quot;</span><span class="fu">,</span> <span class="dt">&quot;verified&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;source&quot;</span><span class="fu">:</span> <span class="st">&quot;graph&quot;</span><span class="fu">,</span> <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://graph.microsoft.com/v1.0/me&quot;</span> <span class="fu">},</span></span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true"></a>  <span class="dt">&quot;button&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Continue with Microsoft&quot;</span><span class="fu">,</span> <span class="dt">&quot;icon&quot;</span><span class="fu">:</span> <span class="st">&quot;microsoft&quot;</span><span class="fu">,</span> <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;#2F2F2F&quot;</span> <span class="fu">}</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>map.email_fallback_field</code> is a second path tried when the first is <code>null</code>, before <code>email_fallback</code> runs. Here it turns <code>preferred_username</code> into the email, which is what Microsoft accounts use as their sign-in name.</p>
+<h3 id="x">5.7 x</h3>
+<p>X requires PKCE with S256, and a confidential client authenticates at the token endpoint with HTTP Basic, not body parameters. Its OAuth 2.0 authorization server metadata is served at <code>https://api.x.com/.well-known/oauth-authorization-server</code>, which advertises <code>https://x.com/i/oauth2/authorize</code> and <code>https://api.x.com/2/oauth2/token</code>.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true"></a><span class="er">&quot;x&quot;:</span> <span class="fu">{</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;X&quot;</span><span class="fu">,</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${X_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="st">&quot;${X_CLIENT_SECRET}&quot;</span><span class="fu">,</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;users.read&quot;</span><span class="ot">,</span> <span class="st">&quot;tweet.read&quot;</span><span class="ot">,</span> <span class="st">&quot;offline.access&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://x.com/i/oauth2/authorize&quot;</span><span class="fu">,</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://api.x.com/2/oauth2/token&quot;</span><span class="fu">,</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true"></a>  <span class="dt">&quot;userinfo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://api.x.com/2/users/me?user.fields=profile_image_url,name,username,verified&quot;</span><span class="fu">,</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true"></a>  <span class="dt">&quot;token_auth&quot;</span><span class="fu">:</span> <span class="st">&quot;client_secret_basic&quot;</span><span class="fu">,</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true"></a>  <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true"></a>  <span class="dt">&quot;userinfo&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;method&quot;</span><span class="fu">:</span> <span class="st">&quot;GET&quot;</span><span class="fu">,</span> <span class="dt">&quot;headers&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;Accept&quot;</span><span class="fu">:</span> <span class="st">&quot;application/json&quot;</span> <span class="fu">}</span> <span class="fu">},</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;data.id&quot;</span><span class="fu">,</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;data.name&quot;</span><span class="fu">,</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true"></a>    <span class="dt">&quot;nickname&quot;</span><span class="fu">:</span> <span class="st">&quot;data.username&quot;</span><span class="fu">,</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true"></a>    <span class="dt">&quot;avatar&quot;</span><span class="fu">:</span> <span class="st">&quot;data.profile_image_url&quot;</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;unsupported&quot;</span><span class="fu">,</span></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true"></a>  <span class="dt">&quot;button&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Continue with X&quot;</span><span class="fu">,</span> <span class="dt">&quot;icon&quot;</span><span class="fu">:</span> <span class="st">&quot;x&quot;</span><span class="fu">,</span> <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;#000000&quot;</span> <span class="fu">}</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<p>X returns no email at all, so <code>require</code> for this provider must not include <code>email</code>; the published stub sets <code>&quot;require&quot;: []</code> for X and the README explains why. <code>offline.access</code> is what makes a refresh token appear.</p>
+<h3 id="gitlab">5.8 gitlab</h3>
+<p>Works for gitlab.com and for self-hosted instances: change the three URLs (or set <code>discovery_url</code> to your instance’s <code>/.well-known/openid-configuration</code>) and nothing else. Quirk: the old <code>read_user</code> scope still works but <code>openid profile email</code> is the supported path and returns a validated <code>id_token</code>.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true"></a><span class="er">&quot;gitlab&quot;:</span> <span class="fu">{</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;GitLab&quot;</span><span class="fu">,</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${GITLAB_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="st">&quot;${GITLAB_CLIENT_SECRET}&quot;</span><span class="fu">,</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;openid&quot;</span><span class="ot">,</span> <span class="st">&quot;profile&quot;</span><span class="ot">,</span> <span class="st">&quot;email&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true"></a>  <span class="dt">&quot;discovery_url&quot;</span><span class="fu">:</span> <span class="st">&quot;${GITLAB_URL:-https://gitlab.com}/.well-known/openid-configuration&quot;</span><span class="fu">,</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gitlab.com/oauth/authorize&quot;</span><span class="fu">,</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gitlab.com/oauth/token&quot;</span><span class="fu">,</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true"></a>  <span class="dt">&quot;userinfo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gitlab.com/oauth/userinfo&quot;</span><span class="fu">,</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true"></a>  <span class="dt">&quot;issuer&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gitlab.com&quot;</span><span class="fu">,</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true"></a>  <span class="dt">&quot;jwks_uri&quot;</span><span class="fu">:</span> <span class="st">&quot;https://gitlab.com/oauth/discovery/keys&quot;</span><span class="fu">,</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true"></a>  <span class="dt">&quot;token_auth&quot;</span><span class="fu">:</span> <span class="st">&quot;client_secret_post&quot;</span><span class="fu">,</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true"></a>  <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;sub&quot;</span><span class="fu">,</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true"></a>    <span class="dt">&quot;email_verified&quot;</span><span class="fu">:</span> <span class="st">&quot;email_verified&quot;</span><span class="fu">,</span></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;name&quot;</span><span class="fu">,</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true"></a>    <span class="dt">&quot;nickname&quot;</span><span class="fu">:</span> <span class="st">&quot;nickname&quot;</span><span class="fu">,</span></span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true"></a>    <span class="dt">&quot;avatar&quot;</span><span class="fu">:</span> <span class="st">&quot;picture&quot;</span><span class="fu">,</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true"></a>    <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;locale&quot;</span></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;unsupported&quot;</span><span class="fu">,</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true"></a>  <span class="dt">&quot;button&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Continue with GitLab&quot;</span><span class="fu">,</span> <span class="dt">&quot;icon&quot;</span><span class="fu">:</span> <span class="st">&quot;gitlab&quot;</span><span class="fu">,</span> <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;#FC6D26&quot;</span> <span class="fu">}</span></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<h3 id="discord">5.9 discord</h3>
+<p>Discord serves an OpenID Connect discovery document and a <code>/api/oauth2/userinfo</code> endpoint, so it fits the generic engine with no special handling. Scope <code>identify</code> is the minimum; <code>email</code> adds the address; <code>guilds</code> adds a guild list you would have to read yourself.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true"></a><span class="er">&quot;discord&quot;:</span> <span class="fu">{</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Discord&quot;</span><span class="fu">,</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${DISCORD_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="st">&quot;${DISCORD_CLIENT_SECRET}&quot;</span><span class="fu">,</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;identify&quot;</span><span class="ot">,</span> <span class="st">&quot;email&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://discord.com/api/oauth2/authorize&quot;</span><span class="fu">,</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://discord.com/api/oauth2/token&quot;</span><span class="fu">,</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true"></a>  <span class="dt">&quot;userinfo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://discord.com/api/oauth2/userinfo&quot;</span><span class="fu">,</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true"></a>  <span class="dt">&quot;issuer&quot;</span><span class="fu">:</span> <span class="st">&quot;https://discord.com&quot;</span><span class="fu">,</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true"></a>  <span class="dt">&quot;jwks_uri&quot;</span><span class="fu">:</span> <span class="st">&quot;https://discord.com/api/oauth2/keys&quot;</span><span class="fu">,</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true"></a>  <span class="dt">&quot;token_auth&quot;</span><span class="fu">:</span> <span class="st">&quot;client_secret_post&quot;</span><span class="fu">,</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true"></a>  <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;sub&quot;</span><span class="fu">,</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true"></a>    <span class="dt">&quot;email_verified&quot;</span><span class="fu">:</span> <span class="st">&quot;email_verified&quot;</span><span class="fu">,</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;name&quot;</span><span class="fu">,</span></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true"></a>    <span class="dt">&quot;nickname&quot;</span><span class="fu">:</span> <span class="st">&quot;preferred_username&quot;</span><span class="fu">,</span></span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true"></a>    <span class="dt">&quot;avatar&quot;</span><span class="fu">:</span> <span class="st">&quot;picture&quot;</span><span class="fu">,</span></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true"></a>    <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;locale&quot;</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;unsupported&quot;</span><span class="fu">,</span></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true"></a>  <span class="dt">&quot;button&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Continue with Discord&quot;</span><span class="fu">,</span> <span class="dt">&quot;icon&quot;</span><span class="fu">:</span> <span class="st">&quot;discord&quot;</span><span class="fu">,</span> <span class="dt">&quot;color&quot;</span><span class="fu">:</span> <span class="st">&quot;#5865F2&quot;</span> <span class="fu">}</span></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<hr />
+<h2 id="adding-a-provider-from-json-alone">6. Adding a provider from JSON alone</h2>
+<p>This is the part he asked for: a provider nobody wrote code for. Example, Spotify, added entirely in <code>config/social-login.json</code>:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true"></a><span class="er">&quot;spotify&quot;:</span> <span class="fu">{</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true"></a>  <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Spotify&quot;</span><span class="fu">,</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true"></a>  <span class="dt">&quot;client_id&quot;</span><span class="fu">:</span> <span class="st">&quot;${SPOTIFY_CLIENT_ID}&quot;</span><span class="fu">,</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true"></a>  <span class="dt">&quot;client_secret&quot;</span><span class="fu">:</span> <span class="st">&quot;${SPOTIFY_CLIENT_SECRET}&quot;</span><span class="fu">,</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true"></a>  <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;user-read-email&quot;</span><span class="ot">,</span> <span class="st">&quot;user-read-private&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true"></a>  <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://accounts.spotify.com/authorize&quot;</span><span class="fu">,</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true"></a>  <span class="dt">&quot;token_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://accounts.spotify.com/api/token&quot;</span><span class="fu">,</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true"></a>  <span class="dt">&quot;userinfo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://api.spotify.com/v1/me&quot;</span><span class="fu">,</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true"></a>  <span class="dt">&quot;token_auth&quot;</span><span class="fu">:</span> <span class="st">&quot;client_secret_basic&quot;</span><span class="fu">,</span></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true"></a>  <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true"></a>  <span class="dt">&quot;map&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true"></a>    <span class="dt">&quot;id&quot;</span><span class="fu">:</span> <span class="st">&quot;id&quot;</span><span class="fu">,</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true"></a>    <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true"></a>    <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;display_name&quot;</span><span class="fu">,</span></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true"></a>    <span class="dt">&quot;avatar&quot;</span><span class="fu">:</span> <span class="st">&quot;images.0.url&quot;</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true"></a>  <span class="fu">},</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="st">&quot;unsupported&quot;</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<p>Saving the file is the whole change: <code>/auth/spotify/redirect</code>, <code>/auth/spotify/callback</code> and the API routes exist on the next request, the provider appears in <code>SocialLogin::providers()</code>, and <code>social-login:check</code> lists it. Nothing else.</p>
+<p>The generic engine covers: authorization code flow, PKCE (S256), state, nonce, <code>client_secret_post</code> / <code>client_secret_basic</code> / no secret, <code>query</code> and <code>form_post</code> callbacks, token refresh, <code>id_token</code> validation against a JWKS, dot-path mapping into the profile, an email fallback request, and reading a phone field if the provider has one.</p>
+<p>A provider that needs more than that (a signed request, a hash instead of a code, OAuth 1.0, a two-step token exchange) does need a PHP driver. The engine has a <code>driver</code> key for exactly that: <code>&quot;driver&quot;: &quot;SocialLogin\\Providers\\SomeDriver&quot;</code>, which must implement the <code>Provider</code> contract. The README states this limit plainly rather than pretending JSON covers everything.</p>
+<hr />
+<h2 id="the-unified-profile-one-shape-for-every-provider">7. The unified profile: one shape for every provider</h2>
+<p>Every provider, no matter what its API returns, becomes this object. This is what makes “the app never writes a provider-specific mapping” true.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true"></a><span class="kw">namespace</span> SocialLogin\Data<span class="ot">;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true"></a><span class="kw">final</span> <span class="kw">class</span> SocialProfile <span class="kw">implements</span> \<span class="kw">JsonSerializable</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true"></a>{</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true"></a>    <span class="kw">public</span> <span class="kw">function</span> <span class="fu">__construct</span><span class="ot">(</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="kw">string</span>  <span class="kw">$provider</span><span class="ot">,</span>          <span class="co">// &quot;google&quot;</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="kw">string</span>  <span class="kw">$providerUserId</span><span class="ot">,</span>    <span class="co">// stable id at that provider (&quot;sub&quot;, &quot;id&quot;)</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="ot">?</span><span class="kw">string</span> <span class="kw">$name</span><span class="ot">,</span>              <span class="co">// &quot;Ismail Mohamed&quot;</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="ot">?</span><span class="kw">string</span> <span class="kw">$firstName</span><span class="ot">,</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="ot">?</span><span class="kw">string</span> <span class="kw">$lastName</span><span class="ot">,</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="ot">?</span><span class="kw">string</span> <span class="kw">$nickname</span><span class="ot">,</span>          <span class="co">// @handle, login, username</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="ot">?</span><span class="kw">string</span> <span class="kw">$email</span><span class="ot">,</span></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="kw">bool</span>    <span class="kw">$emailVerified</span><span class="ot">,</span>     <span class="co">// true only when the provider says so</span></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="ot">?</span><span class="kw">string</span> <span class="kw">$avatarUrl</span><span class="ot">,</span></span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="ot">?</span><span class="kw">string</span> <span class="kw">$phone</span><span class="ot">,</span>             <span class="co">// null unless the provider actually returns one</span></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="kw">bool</span>    <span class="kw">$phoneVerified</span><span class="ot">,</span>     <span class="co">// false whenever the provider cannot vouch for it</span></span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="ot">?</span><span class="kw">string</span> <span class="kw">$locale</span><span class="ot">,</span>            <span class="co">// &quot;ar-EG&quot;, &quot;en&quot;</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="ot">?</span><span class="kw">string</span> <span class="kw">$gender</span><span class="ot">,</span>            <span class="co">// null for every provider shipped today</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="ot">?</span><span class="kw">string</span> <span class="kw">$birthdate</span><span class="ot">,</span>         <span class="co">// null for every provider shipped today</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="kw">array</span>   <span class="kw">$raw</span><span class="ot">,</span>               <span class="co">// the provider payload, untouched</span></span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="kw">array</span>   <span class="kw">$claims</span><span class="ot">,</span>            <span class="co">// validated id_token claims, or []</span></span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true"></a>        <span class="kw">public</span> readonly <span class="kw">array</span>   <span class="kw">$missing</span><span class="ot">,</span>           <span class="co">// required fields the provider did not return</span></span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true"></a>    <span class="ot">)</span> {}</span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true"></a></span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true"></a>    <span class="kw">public</span> <span class="kw">function</span> isComplete<span class="ot">():</span> <span class="kw">bool</span><span class="ot">;</span>             <span class="co">// $missing === []</span></span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true"></a>    <span class="kw">public</span> <span class="kw">function</span> toArray<span class="ot">():</span> <span class="kw">array</span><span class="ot">;</span>               <span class="co">// the JSON shape below</span></span>
+<span id="cb17-27"><a href="#cb17-27" aria-hidden="true"></a>}</span></code></pre></div>
+<p>The JSON it serialises to, and what the API returns:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true"></a><span class="fu">{</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true"></a>  <span class="dt">&quot;provider&quot;</span><span class="fu">:</span> <span class="st">&quot;google&quot;</span><span class="fu">,</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true"></a>  <span class="dt">&quot;provider_user_id&quot;</span><span class="fu">:</span> <span class="st">&quot;109876543210987654321&quot;</span><span class="fu">,</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true"></a>  <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ismail Mohamed&quot;</span><span class="fu">,</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true"></a>  <span class="dt">&quot;first_name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ismail&quot;</span><span class="fu">,</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true"></a>  <span class="dt">&quot;last_name&quot;</span><span class="fu">:</span> <span class="st">&quot;Mohamed&quot;</span><span class="fu">,</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true"></a>  <span class="dt">&quot;nickname&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true"></a>  <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ismail@example.com&quot;</span><span class="fu">,</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true"></a>  <span class="dt">&quot;email_verified&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true"></a>  <span class="dt">&quot;avatar_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://lh3.googleusercontent.com/a/...&quot;</span><span class="fu">,</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true"></a>  <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true"></a>  <span class="dt">&quot;phone_verified&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true"></a>  <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;ar-EG&quot;</span><span class="fu">,</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true"></a>  <span class="dt">&quot;gender&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true"></a>  <span class="dt">&quot;birthdate&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true"></a>  <span class="dt">&quot;missing&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;phone&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true"></a>  <span class="dt">&quot;raw&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;sub&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span> <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span> <span class="dt">&quot;email_verified&quot;</span><span class="fu">:</span> <span class="kw">true</span> <span class="fu">},</span></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true"></a>  <span class="dt">&quot;claims&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;iss&quot;</span><span class="fu">:</span> <span class="st">&quot;https://accounts.google.com&quot;</span><span class="fu">,</span> <span class="dt">&quot;aud&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span> <span class="dt">&quot;exp&quot;</span><span class="fu">:</span> <span class="dv">1790000000</span> <span class="fu">}</span></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>raw</code> is the provider’s own payload, kept so your app can read a field the package does not normalise. It is not a substitute for the mapping, and the package never requires you to look at it.</p>
+<h3 id="the-map-keys">7.1 The map keys</h3>
+<p><code>map</code> takes dot paths into the payload. Arrays use numeric indexes (<code>images.0.url</code>). These keys are recognised:</p>
+<table>
+<colgroup>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Map key</th>
+<th>Profile field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>id</code></td>
+<td><code>providerUserId</code></td>
+<td>Required. <code>sub</code> for OIDC, <code>id</code> for Graph/GitHub, <code>data.id</code> for X.</td>
+</tr>
+<tr class="even">
+<td><code>email</code></td>
+<td><code>email</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>email_fallback_field</code></td>
+<td><code>email</code></td>
+<td>A second path tried when <code>email</code> is null (Microsoft’s <code>preferred_username</code>).</td>
+</tr>
+<tr class="even">
+<td><code>email_verified</code></td>
+<td><code>emailVerified</code></td>
+<td><code>&quot;true&quot;</code> / <code>&quot;false&quot;</code> strings are cast. A missing value means <code>false</code>, never <code>true</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>name</code></td>
+<td><code>name</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>first_name</code>, <code>last_name</code></td>
+<td><code>firstName</code>, <code>lastName</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>nickname</code></td>
+<td><code>nickname</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>avatar</code></td>
+<td><code>avatarUrl</code></td>
+<td>Dot path into nested objects (Facebook’s <code>picture.data.url</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>locale</code></td>
+<td><code>locale</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>gender</code>, <code>birthdate</code></td>
+<td><code>gender</code>, <code>birthdate</code></td>
+<td>Supported by the mapper, returned by none of the nine providers.</td>
+</tr>
+<tr class="odd">
+<td><code>phone</code></td>
+<td><code>phone</code></td>
+<td>Only read when the provider entry sets <code>phone</code> to an object.</td>
+</tr>
+</tbody>
+</table>
+<p><code>providerUserId</code> is required and must not be empty. A payload that produces no id raises <code>ProfileMappingException</code> with the provider name and the payload keys it did receive, instead of creating a user with an empty identifier.</p>
+<h3 id="phone-numbers-what-each-provider-actually-returns">7.2 Phone numbers: what each provider actually returns</h3>
+<p>He asked for the phone to be pulled automatically. Here is the truth, provider by provider, and it is also in the README:</p>
+<table>
+<colgroup>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Provider</th>
+<th>Phone returned?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>google</td>
+<td><strong>No</strong></td>
+<td>Not in <code>openid email profile</code>. A phone exists in Google’s People API behind a separate scope (<code>user.phonenumbers.read</code>) and only for the user’s own profile; the package does not request it.</td>
+</tr>
+<tr class="even">
+<td>facebook</td>
+<td><strong>No</strong></td>
+<td>The old <code>user_mobile_phone</code> permission was removed. No permission in the current Login set returns a number.</td>
+</tr>
+<tr class="odd">
+<td>github</td>
+<td><strong>No</strong></td>
+<td>Not in the API.</td>
+</tr>
+<tr class="even">
+<td>linkedin</td>
+<td><strong>No</strong></td>
+<td>OIDC claims are name, picture, locale, email, and a few profile fields. No phone.</td>
+</tr>
+<tr class="odd">
+<td>apple</td>
+<td><strong>No</strong></td>
+<td>Claims are <code>sub</code>, <code>email</code>, <code>email_verified</code>, <code>is_private_email</code>, <code>real_user_status</code>. No phone.</td>
+</tr>
+<tr class="even">
+<td>microsoft</td>
+<td><strong>Sometimes</strong></td>
+<td>Graph <code>/me</code> has <code>mobilePhone</code>, with the <code>User.Read</code> scope. It is frequently <code>null</code>, including on accounts that do have a phone on file, and personal accounts rarely have it. So: <code>optional</code>, never trusted as verified.</td>
+</tr>
+<tr class="odd">
+<td>x</td>
+<td><strong>No</strong></td>
+<td>No phone in the v2 API.</td>
+</tr>
+<tr class="even">
+<td>gitlab</td>
+<td><strong>No</strong></td>
+<td>No phone claim.</td>
+</tr>
+<tr class="odd">
+<td>discord</td>
+<td><strong>No</strong></td>
+<td>The account has a verified phone, but the API does not expose it.</td>
+</tr>
+</tbody>
+</table>
+<p>So the design is: <code>phone</code> exists on the profile, <code>null</code> is the normal case, and <code>missing</code> tells your app to ask for it. The package never puts a placeholder in that field and never treats a missing phone as an error.</p>
+<p>Three documented next steps for a null phone, in the README:</p>
+<ol type="1">
+<li>Ask for it in a “complete your profile” screen after login. The profile object already carries everything else you need for that form.</li>
+<li>Require it: <code>&quot;require&quot;: [&quot;email&quot;, &quot;phone&quot;]</code> in the provider entry or in <code>settings.profile.require</code>. Then <code>missing</code> contains <code>&quot;phone&quot;</code> and <code>isComplete()</code> is false. Nothing throws; your app decides the screen.</li>
+<li>Send an OTP yourself. The package does not send SMS and does not verify numbers, and the README says so instead of implying otherwise.</li>
+</ol>
+<p><code>phoneVerified</code> is <code>true</code> only when a provider explicitly marks the number verified. No shipped provider does, so it is <code>false</code> everywhere today, including Microsoft.</p>
+<hr />
+<h2 id="the-php-api">8. The PHP API</h2>
+<p>One facade, a manager behind it, and one object per provider. Same shape as <code>EgyptPayments::gateway(&#39;paymob&#39;)</code>.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true"></a><span class="kw">use</span> SocialLogin\Facades\SocialLogin<span class="ot">;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true"></a></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true"></a>SocialLogin::providers<span class="ot">();</span>                  <span class="co">// [&quot;google&quot;, &quot;github&quot;] - enabled only, in file order</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true"></a>SocialLogin::has<span class="ot">(</span><span class="st">&#39;google&#39;</span><span class="ot">);</span>                <span class="co">// bool</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true"></a>SocialLogin::provider<span class="ot">(</span><span class="st">&#39;google&#39;</span><span class="ot">);</span>           <span class="co">// Provider object; throws UnknownProviderException or ProviderDisabledException</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true"></a>SocialLogin::buttons<span class="ot">();</span>                    <span class="co">// array of button arrays for enabled providers</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true"></a>SocialLogin::redirect<span class="ot">(</span><span class="st">&#39;google&#39;</span><span class="ot">);</span>           <span class="co">// RedirectResponse to the provider</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true"></a>SocialLogin::callback<span class="ot">(</span><span class="st">&#39;google&#39;</span><span class="ot">,</span> <span class="kw">$request</span><span class="ot">);</span> <span class="co">// SocialResult - handles the return trip</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true"></a>SocialLogin::profile<span class="ot">(</span><span class="st">&#39;google&#39;</span><span class="ot">,</span> <span class="kw">$request</span><span class="ot">);</span>  <span class="co">// SocialProfile - shortcut to callback()-&gt;profile</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true"></a>SocialLogin::refresh<span class="ot">(</span><span class="st">&#39;google&#39;</span><span class="ot">,</span> <span class="kw">$token</span><span class="ot">);</span>    <span class="co">// SocialTokens</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true"></a>SocialLogin::validateIdToken<span class="ot">(</span><span class="st">&#39;google&#39;</span><span class="ot">,</span> <span class="kw">$jwt</span><span class="ot">);</span> <span class="co">// array of validated claims</span></span></code></pre></div>
+<p><code>SocialLogin::provider(&#39;google&#39;)</code> returns a <code>Provider</code> with:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true"></a><span class="kw">$p</span>-&gt;<span class="fu">key</span><span class="ot">();</span>                  <span class="co">// &quot;google&quot;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true"></a><span class="kw">$p</span>-&gt;label<span class="ot">();</span>                <span class="co">// &quot;Google&quot;</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true"></a><span class="kw">$p</span>-&gt;isEnabled<span class="ot">();</span>            <span class="co">// true</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true"></a><span class="kw">$p</span>-&gt;authorizeUrl<span class="ot">(</span><span class="kw">$state</span><span class="ot">,</span> <span class="kw">$pkce</span><span class="ot">);</span>   <span class="co">// the full URL, with scope, state, redirect_uri</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true"></a><span class="kw">$p</span>-&gt;exchange<span class="ot">(</span><span class="kw">$code</span><span class="ot">,</span> <span class="kw">$verifier</span><span class="ot">);</span>    <span class="co">// SocialTokens</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true"></a><span class="kw">$p</span>-&gt;profile<span class="ot">(</span>SocialTokens <span class="kw">$t</span><span class="ot">,</span> <span class="kw">array</span> <span class="kw">$extra</span> = <span class="ot">[]);</span> <span class="co">// SocialProfile</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true"></a><span class="kw">$p</span>-&gt;refresh<span class="ot">(</span><span class="kw">string</span> <span class="kw">$refreshToken</span><span class="ot">);</span> <span class="co">// SocialTokens</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true"></a><span class="kw">$p</span>-&gt;capabilities<span class="ot">();</span>         <span class="co">// ProviderCapabilities: idToken, refresh, pkce, email, phone, formPost</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true"></a><span class="kw">$p</span>-&gt;callbackUrl<span class="ot">();</span>          <span class="co">// the redirect_uri actually used</span></span></code></pre></div>
+<p><code>SocialResult</code>, returned by <code>callback()</code>:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true"></a><span class="kw">final</span> <span class="kw">class</span> SocialResult</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true"></a>{</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true"></a>    <span class="kw">public</span> SocialProfile <span class="kw">$profile</span><span class="ot">;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true"></a>    <span class="kw">public</span> SocialTokens <span class="kw">$tokens</span><span class="ot">;</span>      <span class="co">// access_token, refresh_token, expires_at, scopes, token_type, id_token</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true"></a>    <span class="kw">public</span> <span class="kw">array</span> <span class="kw">$state</span><span class="ot">;</span>              <span class="co">// what you passed to redirect() and got back</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true"></a>    <span class="kw">public</span> <span class="kw">bool</span> <span class="kw">$isNewIdentity</span><span class="ot">;</span>       <span class="co">// true only when the identities table is on (section 11)</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true"></a>    <span class="kw">public</span> <span class="ot">?</span>Model <span class="kw">$user</span><span class="ot">;</span>              <span class="co">// the linked user, only when identities are on</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true"></a>}</span></code></pre></div>
+<p><code>capabilities()</code> exists so a UI can decide what to show without trying and failing. Example: <code>SocialLogin::provider(&#39;x&#39;)-&gt;capabilities()-&gt;email</code> is <code>false</code>, so an app that needs an email hides the X button instead of showing a login that cannot complete. This mirrors <code>capabilities()</code> in the payments package.</p>
+<p>Exceptions, all under <code>SocialLogin\Exceptions</code>:</p>
+<table>
+<colgroup>
+<col style="width: 50%"></col>
+<col style="width: 50%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Exception</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>UnknownProviderException</code></td>
+<td>No entry with that key in the JSON.</td>
+</tr>
+<tr class="even">
+<td><code>ProviderDisabledException</code></td>
+<td>Entry exists, <code>enabled</code> is false. Only reachable from code; HTTP routes for it do not exist.</td>
+</tr>
+<tr class="odd">
+<td><code>MissingCredentialsException</code></td>
+<td>Enabled but <code>client_id</code> / <code>client_secret</code> resolved to empty.</td>
+</tr>
+<tr class="even">
+<td><code>InvalidStateException</code></td>
+<td>State missing, unknown, expired or already used.</td>
+</tr>
+<tr class="odd">
+<td><code>ProviderErrorException</code></td>
+<td>The provider returned <code>error=...</code> on the callback, or a non-2xx from the token or profile endpoint. Carries <code>error</code>, <code>description</code>, <code>status</code>, <code>body</code>.</td>
+</tr>
+<tr class="even">
+<td><code>TokenExchangeException</code></td>
+<td>The token endpoint answered 200 without a usable <code>access_token</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>InvalidIdTokenException</code></td>
+<td>Signature, <code>iss</code>, <code>aud</code>, <code>exp</code> or <code>nonce</code> failed.</td>
+</tr>
+<tr class="even">
+<td><code>ProfileMappingException</code></td>
+<td>The payload had no value for a required map key (<code>id</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Events:</p>
+<ul>
+<li><code>SocialLogin\Events\LoginSucceeded</code>: <code>provider</code>, <code>profile</code>, <code>tokens</code>. Dispatched after a successful callback.</li>
+<li><code>SocialLogin\Events\LoginFailed</code>: <code>provider</code>, <code>Throwable</code>. Dispatched before the failure is rethrown or redirected.</li>
+</ul>
+<p>Both are dispatched for the web flow and the API flow, so one listener covers both.</p>
+<hr />
+<h2 id="the-http-surface">9. The HTTP surface</h2>
+<h3 id="web-routes-browser-login">9.1 Web routes (browser login)</h3>
+<p>Registered once per <strong>enabled</strong> provider, so a disabled provider has no route at all:</p>
+<pre><code>GET  /auth/google/redirect    social-login.google.redirect
+GET  /auth/google/callback    social-login.google.callback
+POST /auth/google/callback    social-login.google.callback      (only when response_mode = form_post)</code></pre>
+<p>Behaviour:</p>
+<ul>
+<li><code>redirect</code> stores <code>state</code> (random 40 chars) and, when <code>pkce</code> is on, the <code>code_verifier</code> in the session under <code>social-login</code>, then redirects to the provider.</li>
+<li><code>callback</code> checks <code>state</code> against the session (single use, TTL), exchanges the code, builds the profile, dispatches <code>LoginSucceeded</code>, and redirects to <code>settings.routes.after_login</code> with <code>session()-&gt;put(&#39;social_login&#39;, $profile-&gt;toArray())</code> so your controller or a listener can do the rest.</li>
+<li>On failure it redirects to <code>after_failure</code> with <code>session()-&gt;flash(&#39;social_login_error&#39;, [&#39;provider&#39; =&gt; ..., &#39;message&#39; =&gt; ...])</code> and dispatches <code>LoginFailed</code>. It never renders an error page of its own.</li>
+<li><code>?intended=/checkout</code> on the redirect URL is remembered and returned in the result, so you can send the user back where they started.</li>
+</ul>
+<p>Blade, if you do not want to write your own buttons:</p>
+<pre class="blade"><code>&lt;x-social-login-buttons /&gt;          {{-- every enabled provider --}}
+&lt;x-social-login-buttons :only=&quot;[&#39;google&#39;, &#39;apple&#39;]&quot; /&gt;
+&lt;x-social-login-buttons :except=&quot;[&#39;facebook&#39;]&quot; /&gt;</code></pre>
+<p>The component renders one anchor per enabled provider, using <code>button.label</code>, <code>button.icon</code> and <code>button.color</code>. It ships a default icon set (inline SVG, no external requests) and can be published with <code>--tag=social-login-views</code>. A provider with <code>&quot;button&quot;: false</code> is skipped.</p>
+<h3 id="json-api">9.2 JSON API</h3>
+<p>Off by default (<code>settings.api.enabled</code>). Turn it on for a SPA or a Flutter app. Every route below exists only for enabled providers, under <code>settings.api.prefix</code> (<code>api/social</code> by default) with <code>settings.api.middleware</code>.</p>
+<p><strong>List providers.</strong> What a client uses to draw its login screen:</p>
+<pre><code>GET /api/social/providers</code></pre>
+<div class="sourceCode" id="cb25"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true"></a><span class="fu">{</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true"></a>  <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true"></a>    <span class="fu">{</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true"></a>      <span class="dt">&quot;key&quot;</span><span class="fu">:</span> <span class="st">&quot;google&quot;</span><span class="fu">,</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true"></a>      <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Google&quot;</span><span class="fu">,</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true"></a>      <span class="dt">&quot;redirect_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://app.test/api/social/google/redirect&quot;</span><span class="fu">,</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true"></a>      <span class="dt">&quot;callback_method&quot;</span><span class="fu">:</span> <span class="st">&quot;GET&quot;</span><span class="fu">,</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true"></a>      <span class="dt">&quot;capabilities&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span> <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;refresh&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span> <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span> <span class="dt">&quot;id_token&quot;</span><span class="fu">:</span> <span class="kw">true</span> <span class="fu">}</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true"></a>    <span class="fu">{</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true"></a>      <span class="dt">&quot;key&quot;</span><span class="fu">:</span> <span class="st">&quot;apple&quot;</span><span class="fu">,</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true"></a>      <span class="dt">&quot;label&quot;</span><span class="fu">:</span> <span class="st">&quot;Apple&quot;</span><span class="fu">,</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true"></a>      <span class="dt">&quot;redirect_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://app.test/api/social/apple/redirect&quot;</span><span class="fu">,</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true"></a>      <span class="dt">&quot;callback_method&quot;</span><span class="fu">:</span> <span class="st">&quot;POST&quot;</span><span class="fu">,</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true"></a>      <span class="dt">&quot;capabilities&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span> <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;refresh&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span> <span class="dt">&quot;pkce&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;id_token&quot;</span><span class="fu">:</span> <span class="kw">true</span> <span class="fu">}</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true"></a>    <span class="fu">}</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true"></a>  <span class="ot">]</span></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<p>A disabled provider is absent from this array. A client that draws its buttons from this endpoint therefore loses the disabled provider with no code change, which is the point.</p>
+<p><strong>Start a login (SPA, same-site)</strong>:</p>
+<pre><code>GET /api/social/google/redirect</code></pre>
+<div class="sourceCode" id="cb27"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true"></a><span class="fu">{</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true"></a>  <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true"></a>    <span class="dt">&quot;authorize_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://accounts.google.com/o/oauth2/v2/auth?client_id=...&amp;state=...&quot;</span><span class="fu">,</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true"></a>    <span class="dt">&quot;state&quot;</span><span class="fu">:</span> <span class="st">&quot;8f3c...&quot;</span><span class="fu">,</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true"></a>    <span class="dt">&quot;callback_method&quot;</span><span class="fu">:</span> <span class="st">&quot;GET&quot;</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true"></a>  <span class="fu">}</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<p>The client sends the browser to <code>authorize_url</code>. <code>state</code> is also in the session, so the callback below must come back to the same origin with cookies.</p>
+<p><strong>Finish a login (SPA)</strong>:</p>
+<pre><code>POST /api/social/google/callback
+Content-Type: application/json
+
+{ &quot;code&quot;: &quot;4/0Ab...&quot;, &quot;state&quot;: &quot;8f3c...&quot;, &quot;intended&quot;: &quot;/checkout&quot; }</code></pre>
+<p><strong>Finish a login (native app, no session)</strong>:</p>
+<pre><code>POST /api/social/google/token
+Content-Type: application/json
+
+{ &quot;code&quot;: &quot;4/0Ab...&quot;, &quot;code_verifier&quot;: &quot;dBjftJeZ...&quot;, &quot;redirect_uri&quot;: &quot;com.example.app:/oauth2redirect&quot; }</code></pre>
+<p>The app runs the authorization itself with PKCE, then posts the code here. No session, no state check; the PKCE verifier is the proof, and <code>redirect_uri</code> must be the one the provider saw.</p>
+<p>Both return the same body:</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true"></a><span class="fu">{</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true"></a>  <span class="dt">&quot;data&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true"></a>    <span class="dt">&quot;profile&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true"></a>      <span class="dt">&quot;provider&quot;</span><span class="fu">:</span> <span class="st">&quot;google&quot;</span><span class="fu">,</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true"></a>      <span class="dt">&quot;provider_user_id&quot;</span><span class="fu">:</span> <span class="st">&quot;109876543210987654321&quot;</span><span class="fu">,</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true"></a>      <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ismail Mohamed&quot;</span><span class="fu">,</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true"></a>      <span class="dt">&quot;first_name&quot;</span><span class="fu">:</span> <span class="st">&quot;Ismail&quot;</span><span class="fu">,</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true"></a>      <span class="dt">&quot;last_name&quot;</span><span class="fu">:</span> <span class="st">&quot;Mohamed&quot;</span><span class="fu">,</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true"></a>      <span class="dt">&quot;nickname&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true"></a>      <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;ismail@example.com&quot;</span><span class="fu">,</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true"></a>      <span class="dt">&quot;email_verified&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true"></a>      <span class="dt">&quot;avatar_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://lh3.googleusercontent.com/a/...&quot;</span><span class="fu">,</span></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true"></a>      <span class="dt">&quot;phone&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true"></a>      <span class="dt">&quot;phone_verified&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true"></a>      <span class="dt">&quot;locale&quot;</span><span class="fu">:</span> <span class="st">&quot;ar-EG&quot;</span><span class="fu">,</span></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true"></a>      <span class="dt">&quot;gender&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true"></a>      <span class="dt">&quot;birthdate&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true"></a>      <span class="dt">&quot;missing&quot;</span><span class="fu">:</span> <span class="ot">[]</span><span class="fu">,</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true"></a>      <span class="dt">&quot;raw&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;...&quot;</span><span class="fu">:</span> <span class="st">&quot;provider payload&quot;</span> <span class="fu">},</span></span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true"></a>      <span class="dt">&quot;claims&quot;</span><span class="fu">:</span> <span class="fu">{</span> <span class="dt">&quot;iss&quot;</span><span class="fu">:</span> <span class="st">&quot;https://accounts.google.com&quot;</span><span class="fu">,</span> <span class="dt">&quot;aud&quot;</span><span class="fu">:</span> <span class="st">&quot;...&quot;</span><span class="fu">,</span> <span class="dt">&quot;exp&quot;</span><span class="fu">:</span> <span class="dv">1790000000</span> <span class="fu">}</span></span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true"></a>    <span class="fu">},</span></span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true"></a>    <span class="dt">&quot;tokens&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true"></a>      <span class="dt">&quot;access_token&quot;</span><span class="fu">:</span> <span class="st">&quot;ya29...&quot;</span><span class="fu">,</span></span>
+<span id="cb30-24"><a href="#cb30-24" aria-hidden="true"></a>      <span class="dt">&quot;refresh_token&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
+<span id="cb30-25"><a href="#cb30-25" aria-hidden="true"></a>      <span class="dt">&quot;token_type&quot;</span><span class="fu">:</span> <span class="st">&quot;Bearer&quot;</span><span class="fu">,</span></span>
+<span id="cb30-26"><a href="#cb30-26" aria-hidden="true"></a>      <span class="dt">&quot;expires_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-12-29T18:20:11+02:00&quot;</span><span class="fu">,</span></span>
+<span id="cb30-27"><a href="#cb30-27" aria-hidden="true"></a>      <span class="dt">&quot;scopes&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;openid&quot;</span><span class="ot">,</span> <span class="st">&quot;email&quot;</span><span class="ot">,</span> <span class="st">&quot;profile&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb30-28"><a href="#cb30-28" aria-hidden="true"></a>      <span class="dt">&quot;id_token&quot;</span><span class="fu">:</span> <span class="st">&quot;eyJhbGciOi...&quot;</span></span>
+<span id="cb30-29"><a href="#cb30-29" aria-hidden="true"></a>    <span class="fu">},</span></span>
+<span id="cb30-30"><a href="#cb30-30" aria-hidden="true"></a>    <span class="dt">&quot;is_complete&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb30-31"><a href="#cb30-31" aria-hidden="true"></a>    <span class="dt">&quot;missing&quot;</span><span class="fu">:</span> <span class="ot">[]</span><span class="fu">,</span></span>
+<span id="cb30-32"><a href="#cb30-32" aria-hidden="true"></a>    <span class="dt">&quot;user&quot;</span><span class="fu">:</span> <span class="kw">null</span></span>
+<span id="cb30-33"><a href="#cb30-33" aria-hidden="true"></a>  <span class="fu">}</span></span>
+<span id="cb30-34"><a href="#cb30-34" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>user</code> is <code>null</code> unless the identities layer in section 11 is on.</p>
+<p><strong>Refresh a token</strong> (only when the provider issued a refresh token):</p>
+<pre><code>POST /api/social/google/refresh
+{ &quot;refresh_token&quot;: &quot;1//0g...&quot; }</code></pre>
+<p><strong>Profile from an access token</strong> (only when <code>settings.api.profile_by_token</code> is true):</p>
+<pre><code>GET /api/social/google/profile
+Authorization: Bearer ya29...</code></pre>
+<p>This is off by default because it makes your server call the provider on behalf of whoever holds a token. Turn it on for mobile clients that already have the token and only need the normalised profile.</p>
+<p><strong>Errors.</strong> One shape for every failure, with a stable <code>code</code> so a client can branch without parsing English:</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true"></a><span class="fu">{</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true"></a>  <span class="dt">&quot;error&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true"></a>    <span class="dt">&quot;code&quot;</span><span class="fu">:</span> <span class="st">&quot;invalid_state&quot;</span><span class="fu">,</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true"></a>    <span class="dt">&quot;message&quot;</span><span class="fu">:</span> <span class="st">&quot;The login session expired or was already used. Start again.&quot;</span><span class="fu">,</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true"></a>    <span class="dt">&quot;provider&quot;</span><span class="fu">:</span> <span class="st">&quot;google&quot;</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true"></a>  <span class="fu">}</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<table>
+<colgroup>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+<col style="width: 33%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>HTTP</th>
+<th><code>code</code></th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>404</td>
+<td><code>provider_not_found</code></td>
+<td>No such provider, or it is disabled (the route does not exist, so the framework answers 404).</td>
+</tr>
+<tr class="even">
+<td>422</td>
+<td><code>missing_code</code> / <code>missing_state</code> / <code>missing_verifier</code></td>
+<td>Bad request body.</td>
+</tr>
+<tr class="odd">
+<td>400</td>
+<td><code>invalid_state</code></td>
+<td>State unknown, expired or reused.</td>
+</tr>
+<tr class="even">
+<td>401</td>
+<td><code>provider_rejected</code></td>
+<td>The provider said no (<code>access_denied</code>, bad client, expired code).</td>
+</tr>
+<tr class="odd">
+<td>401</td>
+<td><code>invalid_id_token</code></td>
+<td>Signature, issuer, audience, expiry or nonce failed.</td>
+</tr>
+<tr class="even">
+<td>502</td>
+<td><code>provider_unreachable</code></td>
+<td>Network failure or 5xx from the provider.</td>
+</tr>
+<tr class="odd">
+<td>500</td>
+<td><code>mapping_failed</code></td>
+<td>The payload had no id. Logged with the payload keys, not the payload values.</td>
+</tr>
+</tbody>
+</table>
+<p>Every error is also a <code>LoginFailed</code> event. Rate limiting is your <code>settings.api.middleware</code>; the README shows <code>throttle:10,1</code> on the callback routes.</p>
+<hr />
+<h2 id="what-a-disabled-provider-does-exactly">10. What a disabled provider does, exactly</h2>
+<p><code>&quot;enabled&quot;: false</code> on a provider, or deleting its entry, means:</p>
+<table>
+<colgroup>
+<col style="width: 50%"></col>
+<col style="width: 50%"></col>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Surface</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>php artisan route:list</code></td>
+<td>No routes for it. The package loops over enabled providers when registering, so nothing is registered.</td>
+</tr>
+<tr class="even">
+<td><code>GET /auth/facebook/redirect</code></td>
+<td>A plain framework 404. No package error page, no redirect, no hint that the provider exists.</td>
+</tr>
+<tr class="odd">
+<td><code>SocialLogin::providers()</code></td>
+<td>Not in the list.</td>
+</tr>
+<tr class="even">
+<td><code>SocialLogin::buttons()</code> / <code>&lt;x-social-login-buttons /&gt;</code></td>
+<td>No button.</td>
+</tr>
+<tr class="odd">
+<td><code>GET /api/social/providers</code></td>
+<td>Not in the array, so a client drawing from the API drops it too.</td>
+</tr>
+<tr class="even">
+<td><code>SocialLogin::provider(&#39;facebook&#39;)</code></td>
+<td><code>ProviderDisabledException</code>. This is for a developer calling it by name, not a user-facing path.</td>
+</tr>
+<tr class="odd">
+<td><code>social-login:check</code></td>
+<td>Listed as <code>disabled</code>, with no credential warnings.</td>
+</tr>
+<tr class="even">
+<td>Config validation</td>
+<td>Credentials are not checked while disabled, so an empty entry is valid.</td>
+</tr>
+</tbody>
+</table>
+<p>Turning it on is a file edit plus a config cache clear (<code>php artisan config:clear</code> locally, or your deploy’s cache rebuild). Nothing else.</p>
+<hr />
+<h2 id="optional-one-call-that-logs-in-or-registers">11. Optional: one call that logs in or registers</h2>
+<p>He asked for registering and logging in to be one call. Two layers, and the second one is optional and off by default.</p>
+<p><strong>Layer 1 (always available): one call, returns the profile.</strong> <code>SocialLogin::callback($provider, $request)</code> or <code>POST /api/social/{provider}/token</code>. Your app gets a normalised <code>SocialProfile</code> and decides what to do with it. No provider-specific code, ever.</p>
+<p><strong>Layer 2 (opt-in): one call, returns the user too.</strong> With <code>&quot;identities&quot;: { &quot;enabled&quot;: true }</code> in <code>settings</code>, the package also stores the link between a provider identity and your user, so the same person logging in with the same provider resolves to the same user.</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true"></a><span class="er">&quot;identities&quot;:</span> <span class="fu">{</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true"></a>  <span class="dt">&quot;enabled&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true"></a>  <span class="dt">&quot;table&quot;</span><span class="fu">:</span> <span class="st">&quot;social_identities&quot;</span><span class="fu">,</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true"></a>  <span class="dt">&quot;users&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true"></a>    <span class="dt">&quot;model&quot;</span><span class="fu">:</span> <span class="st">&quot;App</span><span class="ch">\\</span><span class="st">Models</span><span class="ch">\\</span><span class="st">User&quot;</span><span class="fu">,</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true"></a>    <span class="dt">&quot;create&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true"></a>    <span class="dt">&quot;link_by_email&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true"></a>    <span class="dt">&quot;fill&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true"></a>      <span class="dt">&quot;name&quot;</span><span class="fu">:</span> <span class="st">&quot;name&quot;</span><span class="fu">,</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true"></a>      <span class="dt">&quot;email&quot;</span><span class="fu">:</span> <span class="st">&quot;email&quot;</span><span class="fu">,</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true"></a>      <span class="dt">&quot;avatar&quot;</span><span class="fu">:</span> <span class="st">&quot;avatar_url&quot;</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true"></a>    <span class="fu">}</span></span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true"></a>  <span class="fu">}</span></span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true"></a><span class="fu">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb35"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true"></a><span class="kw">$result</span> = SocialLogin::loginOrRegister<span class="ot">(</span><span class="st">&#39;google&#39;</span><span class="ot">,</span> <span class="kw">$request</span><span class="ot">);</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true"></a></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true"></a><span class="kw">$result</span>-&gt;user<span class="ot">;</span>          <span class="co">// App\Models\User</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true"></a><span class="kw">$result</span>-&gt;isNewIdentity<span class="ot">;</span> <span class="co">// true when this provider identity was just linked</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true"></a><span class="kw">$result</span>-&gt;profile<span class="ot">;</span>       <span class="co">// the normalised profile</span></span></code></pre></div>
+<p>Rules it follows, all stated in the README:</p>
+<ul>
+<li>Identity lookup is <code>(provider, provider_user_id)</code>. That pair is unique in the table and is what makes a returning user the same user.</li>
+<li><code>create: true</code> creates a user when no identity matches and no email matches. It fills only the fields in <code>fill</code>, and it never sets a password: the <code>users</code> table’s password column must be nullable, and the README says so.</li>
+<li><code>link_by_email: false</code> by default. With it on, a verified email matching an existing user links that identity to that user. This is the one place where an account can be attached to another account by email, so it is opt-in and it requires <code>email_verified</code> to be true, never an unverified address.</li>
+<li>It never merges two existing users.</li>
+<li>The migration is published, not auto-loaded: <code>php artisan vendor:publish --tag=social-login-migrations</code>.</li>
+</ul>
+<p>Table:</p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode php"><code class="sourceCode php"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true"></a>Schema::create<span class="ot">(</span><span class="st">&#39;social_identities&#39;</span><span class="ot">,</span> <span class="kw">function</span> <span class="ot">(</span>Blueprint <span class="kw">$table</span><span class="ot">)</span> {</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true"></a>    <span class="kw">$table</span>-&gt;id<span class="ot">();</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true"></a>    <span class="kw">$table</span>-&gt;<span class="kw">string</span><span class="ot">(</span><span class="st">&#39;provider&#39;</span><span class="ot">,</span> <span class="dv">50</span><span class="ot">);</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true"></a>    <span class="kw">$table</span>-&gt;<span class="kw">string</span><span class="ot">(</span><span class="st">&#39;provider_user_id&#39;</span><span class="ot">,</span> <span class="dv">191</span><span class="ot">);</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true"></a>    <span class="kw">$table</span>-&gt;foreignId<span class="ot">(</span><span class="st">&#39;user_id&#39;</span><span class="ot">)</span>-&gt;nullable<span class="ot">()</span>-&gt;constrained<span class="ot">()</span>-&gt;cascadeOnDelete<span class="ot">();</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true"></a>    <span class="kw">$table</span>-&gt;<span class="kw">string</span><span class="ot">(</span><span class="st">&#39;email&#39;</span><span class="ot">)</span>-&gt;nullable<span class="ot">();</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true"></a>    <span class="kw">$table</span>-&gt;json<span class="ot">(</span><span class="st">&#39;tokens&#39;</span><span class="ot">)</span>-&gt;nullable<span class="ot">();</span>        <span class="co">// only when store_tokens is true</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true"></a>    <span class="kw">$table</span>-&gt;timestamp<span class="ot">(</span><span class="st">&#39;linked_at&#39;</span><span class="ot">);</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true"></a>    <span class="kw">$table</span>-&gt;timestamp<span class="ot">(</span><span class="st">&#39;last_login_at&#39;</span><span class="ot">)</span>-&gt;nullable<span class="ot">();</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true"></a>    <span class="kw">$table</span>-&gt;timestamps<span class="ot">();</span></span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true"></a>    <span class="kw">$table</span>-&gt;unique<span class="ot">([</span><span class="st">&#39;provider&#39;</span><span class="ot">,</span> <span class="st">&#39;provider_user_id&#39;</span><span class="ot">]);</span></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true"></a>}<span class="ot">);</span></span></code></pre></div>
+<p><code>store_tokens</code> defaults to <code>false</code>. With it on, the access and refresh tokens are encrypted with the app key in <code>tokens</code>, which is what makes <code>refresh()</code> useful across requests; with it off, tokens live only in the response and your app keeps them if it wants them.</p>
+<p>If this layer feels like too much for v1, it can be cut and the package still does what he asked: one call, one normalised profile, no provider-specific mapping in the app. That is the decision in section 17.</p>
+<hr />
+<h2 id="security-model">12. Security model</h2>
+<p>What the package does, and why, so it can be reviewed:</p>
+<ul>
+<li><strong>State</strong>: random 40 characters, stored server-side in the session per provider with a timestamp, checked once and deleted. A callback without a matching state fails with <code>invalid_state</code>. This is CSRF protection for the callback.</li>
+<li><strong>PKCE</strong>: S256 only, verifier 64 random characters, kept in the session for the web flow and supplied by the client for the native flow. <code>plain</code> is not supported. X refuses without it, so it is on for X by default and recommended in the README for the rest.</li>
+<li><strong>nonce</strong>: generated for every OIDC login and checked against the <code>id_token</code> when one comes back.</li>
+<li><strong>id_token validation</strong>: signature against the provider’s JWKS (cached 24h, refetched once on an unknown <code>kid</code>), <code>iss</code> must equal the configured <code>issuer</code>, <code>aud</code> must equal <code>client_id</code>, <code>exp</code>/<code>iat</code> checked with 60 seconds of leeway, <code>nonce</code> compared. An <code>id_token</code> from a provider without a <code>jwks_uri</code> is decoded but marked untrusted, and <code>trust_id_token</code> must be <code>false</code> for that provider.</li>
+<li><strong>redirect_uri</strong>: must be absolute, <code>https</code>, and, when <code>allowed_redirect_hosts</code> is set, on that list. A provider whose <code>redirect_uri</code> is plain <code>http</code> is refused unless <code>allow_http_redirect_uri</code> is on, which is a local-development switch.</li>
+<li><strong>Secrets</strong>: never in the JSON, only <code>${ENV}</code> placeholders. Nothing secret is logged; a failed token exchange logs status, provider and error code, not the body, because the body can contain tokens.</li>
+<li><strong>Apple</strong>: the <code>.p8</code> key is read from a path at runtime, the generated <code>client_secret</code> JWT is cached in memory for the request and rebuilt per login, and it is never written to disk or the session.</li>
+<li><strong>State and profile data</strong>: the profile goes into the session only when the web flow succeeds, keyed <code>social_login</code>, and is read once by your app. Tokens are not put in the session by default; they are in the <code>SocialResult</code> and, if <code>store_tokens</code> is on, encrypted in the identities table.</li>
+<li><strong>No user enumeration</strong>: a disabled or unknown provider answers 404, and a failed login redirects to the same <code>after_failure</code> regardless of why, with the reason only in the flash payload.</li>
+</ul>
+<hr />
+<h2 id="artisan-commands">13. Artisan commands</h2>
+<pre><code>php artisan social-login:check</code></pre>
+<p>Prints one table, and exits non-zero when an enabled provider is misconfigured:</p>
+<pre><code> provider    enabled  credentials   callback                                  notes
+ google      yes      ok            https://app.test/auth/google/callback      -
+ facebook    no       -             -                                          disabled
+ apple       yes      MISSING       https://app.test/auth/apple/callback       APPLE_KEY_PATH not set
+ linkedin    yes      ok            https://app.test/auth/linkedin/callback    needs the &quot;Sign In with LinkedIn using OpenID Connect&quot; product</code></pre>
+<p>Same spirit as <code>egypt-payments:check</code>: it tells you the exact callback URL to paste into each provider’s console, which is the step people get wrong.</p>
+<pre><code>php artisan social-login:providers --json</code></pre>
+<p>Machine-readable list of enabled providers with capabilities, for a deploy script or a CI check.</p>
+<hr />
+<h2 id="tests">14. Tests</h2>
+<p>The suite runs against mocked provider endpoints; no test needs a real client id, and no test touches the network.</p>
+<p><strong>JSON toggles</strong> (<code>tests/Feature/JsonControlTest.php</code>) - A provider with <code>enabled: false</code> registers no route: <code>GET /auth/facebook/redirect</code> is 404, and <code>route:list</code> has no entry. - The same provider with <code>enabled: true</code> registers both routes and redirects to the right authorize URL with the right <code>client_id</code>, <code>scope</code> and <code>state</code>. - <code>SocialLogin::providers()</code> and <code>SocialLogin::buttons()</code> include only enabled providers, in file order. - A provider added only in the test’s JSON (Spotify) works end to end with no PHP class for it. - <code>settings.routes.enabled: false</code> registers nothing. - Deep merge: a provider entry that sets only <code>scopes</code> keeps the package default endpoints; a list replaces rather than appends. - <code>${ENV}</code> placeholders resolve, and <code>${ENV:-fallback}</code> falls back. - An enabled provider with empty credentials throws <code>MissingCredentialsException</code> at login, and <code>social-login:check</code> exits non-zero.</p>
+<p><strong>State and PKCE</strong> (<code>tests/Feature/StateAndPkceTest.php</code>) - A callback with no state, a wrong state, an expired state, or a reused state fails with <code>invalid_state</code> and dispatches <code>LoginFailed</code>. - The verifier sent at the token endpoint hashes to the challenge sent at authorization (S256), asserted against the recorded request. - PKCE is sent for X and for any provider with <code>pkce: true</code>, and omitted when false. - The native <code>token</code> endpoint accepts a code plus verifier and rejects a missing verifier.</p>
+<p><strong>Signatures and tokens</strong> (<code>tests/Unit/IdTokenTest.php</code>, <code>tests/Unit/AppleSecretTest.php</code>) - A valid <code>id_token</code> signed with a generated RSA key and served from a fake JWKS validates; a tampered payload, wrong <code>iss</code>, wrong <code>aud</code>, expired <code>exp</code>, or wrong <code>nonce</code> each fail with <code>invalid_id_token</code>. - An unknown <code>kid</code> triggers one JWKS refetch, then fails. - The Apple client secret is an ES256 JWT with <code>iss</code> = team id, <code>sub</code> = client id, <code>aud</code> = <code>https://appleid.apple.com</code>, and it verifies against the matching public key; the cached value is reused within <code>ttl</code>.</p>
+<p><strong>Providers</strong> (<code>tests/Feature/Providers/*Test.php</code>, one per provider) - Google: happy path, <code>email_verified</code> cast to bool, missing email lands in <code>missing</code>. - Facebook: happy path; a payload with no email produces <code>email: null</code> and does not throw; the nested <code>picture.data.url</code> maps to <code>avatar_url</code>. - GitHub: token endpoint receives <code>Accept: application/json</code>; a private-email payload triggers exactly one <code>/user/emails</code> call and picks the primary verified address; a list with only unverified addresses yields <code>null</code>, never an unverified email. - LinkedIn: OIDC claims map, <code>email_verified</code> preserved. - Apple: the callback arrives as <code>form_post</code> and the route accepts POST; the first-login <code>user</code> field fills the name; a second login without it still works; <code>email_verified: &quot;true&quot;</code> string casts to <code>true</code>. - Microsoft: <code>email</code> missing falls back to <code>preferred_username</code>; <code>mobilePhone</code> present maps to <code>phone</code>; absent leaves it null with no error. - X: Basic auth header on the token request, PKCE verifier sent, no email in the profile, <code>capabilities()-&gt;email</code> is false. - GitLab: a self-hosted base URL from the JSON changes all three endpoints. - Discord: userinfo mapping.</p>
+<p><strong>Profile contract</strong> (<code>tests/Unit/SocialProfileTest.php</code>) - Every provider fixture maps to a profile with the same 17 keys. - <code>missing</code> lists exactly the required fields the payload did not have. - A payload with no id throws <code>ProfileMappingException</code>, and the message names the payload keys but not their values.</p>
+<p><strong>API</strong> (<code>tests/Feature/ApiTest.php</code>) - <code>/api/social/providers</code> lists enabled providers only, with <code>redirect_url</code> and <code>callback_method</code>. - The callback endpoint returns the documented JSON shape, and the error responses match the code table. - <code>api.enabled: false</code> registers no API routes at all.</p>
+<p><strong>Identities</strong> (<code>tests/Feature/IdentitiesTest.php</code>) - The same provider identity twice resolves to one user. - <code>create: false</code> with no match returns no user instead of creating one. - <code>link_by_email</code> off does not attach to an existing email; on, it attaches only when <code>email_verified</code> is true.</p>
+<p>Target: around 60 tests. <code>phpunit.xml</code> with no network, <code>Http::fake()</code> for every provider call.</p>
+<hr />
+<h2 id="package-tree-as-built">15. Package tree as built</h2>
+<pre><code>composer.json                       php ^8.2, illuminate/* ^11|^12, phpunit ^11
+config/social-login.php             path + cache
+stubs/social-login.json             all 9 providers, every one disabled, ${ENV} credentials
+resources/providers/*.json          9 default entries (endpoints, maps, quirks)
+resources/views/components/buttons.blade.php
+resources/icons/*.svg               google, facebook, github, linkedin, apple, microsoft, x, gitlab, discord
+routes/web.php                      per enabled provider
+routes/api.php                      per enabled provider, when api.enabled
+src/SocialLoginServiceProvider.php  merge, singleton, routes, publish tags, command
+src/SocialLoginManager.php          providers(), has(), provider(), buttons(), redirect(), callback()
+src/ProviderRepository.php          loads the JSON, deep merge, env placeholders, cache
+src/Contracts/Provider.php          authorizeUrl(), exchange(), profile(), refresh(), capabilities()
+src/Contracts/ProfileMapper.php
+src/Contracts/TokenValidator.php
+src/Data/SocialProfile.php
+src/Data/SocialTokens.php
+src/Data/SocialResult.php
+src/Data/ProviderCapabilities.php
+src/Engine/AuthorizationCodeFlow.php
+src/Engine/Pkce.php
+src/Engine/StateStore.php
+src/Engine/JwksCache.php
+src/Engine/IdTokenValidator.php
+src/Engine/ProfileMapper.php
+src/Providers/JsonProvider.php      the one generic driver
+src/Providers/AppleClientSecret.php
+src/Http/Controllers/WebRedirectController.php
+src/Http/Controllers/WebCallbackController.php
+src/Http/Controllers/ApiController.php
+src/Http/Middleware/  (none by default)
+src/Events/LoginSucceeded.php
+src/Events/LoginFailed.php
+src/Exceptions/*.php
+src/Console/CheckCommand.php
+src/Console/ProvidersCommand.php
+database/migrations/create_social_identities_table.php.stub
+schema/social-login.schema.json     JSON Schema, so an editor validates the file
+tests/                              section 14
+README.md  README.ar.md  CHANGELOG.md  SECURITY.md  LICENSE (MIT)
+.github/workflows/tests.yml         matrix: php 8.2/8.3/8.4 x laravel 11/12</code></pre>
+<p>Dependencies: <code>illuminate/*</code> only, plus PHPUnit for dev. HTTP goes through Laravel’s <code>Http</code> facade, so <code>Http::fake()</code> in tests needs no extra package, and no Guzzle client is added.</p>
+<hr />
+<h2 id="readme-plan-english-and-arabic">16. README plan (English and Arabic)</h2>
+<p>Same structure as the payments README, because he already ships that one:</p>
+<ol type="1">
+<li>What it is, in five lines, with the JSON promise first.</li>
+<li>Install, publish, and the smallest possible working example (Google, five lines of config, one route).</li>
+<li>The JSON file explained: settings, then one provider entry, then the full key table.</li>
+<li>Every provider: its own section with the console steps (where to create the app, which callback URL to paste, which product or permission must be enabled), and the JSON block.</li>
+<li>The unified profile: the field table, and the phone table with the honest answer per provider.</li>
+<li>The API: routes, request and response bodies, error codes.</li>
+<li>Turning a provider off: the exact table from section 10.</li>
+<li>Adding a provider from JSON: the Spotify example.</li>
+<li>Security notes: state, PKCE, nonce, <code>id_token</code> validation, what to store.</li>
+<li>Optional identities layer.</li>
+<li>Commands.</li>
+<li><strong>Known gaps</strong>, stated plainly, matching the payments README’s honesty:
+<ul>
+<li>No provider is tested against a real developer account yet. Apple in particular needs a paid Apple Developer account and a <code>.p8</code> key, so Apple is implemented against the documented flow and covered by tests with generated keys, not a live login.</li>
+<li>X and LinkedIn require app review or a product to be enabled before their scopes work, so their live paths are documented but not verified end to end.</li>
+<li>No phone number from 8 of the 9 providers, and Microsoft’s is usually empty.</li>
+<li>No token storage or refresh persistence unless the identities layer is on.</li>
+<li>No OAuth 1.0, no Telegram, no WhatsApp, no provider that needs a custom signature scheme without a driver class.</li>
+<li>No account linking UI, no “unlink provider” endpoint, no admin panel.</li>
+<li>Facebook’s Graph version is pinned in JSON and must be bumped by hand when Facebook retires it (v25.0 is supported until July 2028).</li>
+</ul></li>
+</ol>
+<p>The Arabic README is a full translation, not a summary, matching <code>README.ar.md</code> in the payments package.</p>
+<hr />
+<h2 id="decisions-for-him-before-code">17. Decisions for him before code</h2>
+<ol type="1">
+<li><strong>Package name.</strong> <code>0x15b3f/laravel-social-login</code>, namespace <code>SocialLogin\</code>. The alternative is <code>laravel-social-auth</code> / <code>SocialAuth\</code>. The name is on Packagist and in the namespace, so it should be settled now. My pick: <code>laravel-social-login</code>.</li>
+<li><strong>The identities layer (section 11).</strong> On by default and fully built, or built but off by default, or left for v2? My pick: built, off by default, one section in the README. It answers “register and log in in one call” without deciding for him how users are stored.</li>
+<li><strong>The API on by default?</strong> My pick: off by default, because a package that registers <code>/api/*</code> routes without being asked is a surprise. One JSON key turns it on.</li>
+<li><strong>Which providers start enabled in the published stub.</strong> My pick: none. Every one ships <code>false</code>, so a fresh install registers no routes until he fills credentials, which also means no accidental live login buttons.</li>
+<li><strong>Provider order in the buttons.</strong> File order, so he controls it by moving entries. No sort logic.</li>
+</ol>
+<p>Once 1 to 5 are answered, the build order is: provider JSON + repository + manager, the generic engine with state and PKCE, id_token validation, the nine provider entries, the web routes, the API, the identities layer, the command, the tests, then both READMEs. The spec is the contract; if the build needs to change it, the spec changes first and he sees the diff.</p>
+<hr />
+<h2 id="where-the-endpoint-facts-came-from">18. Where the endpoint facts came from</h2>
+<p>Checked 29 December 2026:</p>
+<ul>
+<li>Google: <code>https://accounts.google.com/.well-known/openid-configuration</code></li>
+<li>Microsoft: <code>https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration</code></li>
+<li>Apple: <code>https://appleid.apple.com/.well-known/openid-configuration</code></li>
+<li>LinkedIn: <code>https://www.linkedin.com/oauth/.well-known/openid-configuration</code></li>
+<li>GitLab: <code>https://gitlab.com/.well-known/openid-configuration</code></li>
+<li>Discord: <code>https://discord.com/.well-known/openid-configuration</code></li>
+<li>X: <code>https://api.x.com/.well-known/oauth-authorization-server</code>, as documented in the official <code>xdevplatform/docs</code> repository (authorize <code>https://x.com/i/oauth2/authorize</code>, token <code>https://api.x.com/2/oauth2/token</code>, PKCE S256 required)</li>
+<li>GitHub: GitHub Docs, “Authorizing OAuth apps” (<code>https://github.com/login/oauth/authorize</code>, <code>https://github.com/login/oauth/access_token</code>, <code>user:email</code> for the emails endpoint)</li>
+<li>Facebook: Facebook Login “Manually Build a Login Flow” and the Graph API changelog (latest version v27.0, v25.0 supported until 29 July 2028)</li>
+</ul>
+</body>
+</html>
