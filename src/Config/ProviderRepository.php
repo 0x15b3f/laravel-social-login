@@ -110,16 +110,39 @@ final class ProviderRepository
     }
 
     /**
-     * The app file wins on every key it sets. Lists replace, objects merge.
+     * The app file wins on every key it sets. Objects merge key by key, lists
+     * and scalars replace, which array_replace_recursive gets wrong for lists.
      */
     private function mergeDefaults(array $providers): array
     {
         foreach ($this->defaults() as $key => $default) {
-            $providers[$key] = $providers[$key] ?? [];
-            $providers[$key] = array_replace_recursive($default, (array) $providers[$key]);
+            $providers[$key] = $this->merge($default, (array) ($providers[$key] ?? []));
         }
 
         return $providers;
+    }
+
+    private function merge(array $defaults, array $overrides): array
+    {
+        foreach ($overrides as $key => $value) {
+            if ($this->mergeable($defaults[$key] ?? null, $value)) {
+                $defaults[$key] = $this->merge($defaults[$key], $value);
+
+                continue;
+            }
+
+            $defaults[$key] = $value;
+        }
+
+        return $defaults;
+    }
+
+    private function mergeable(mixed $default, mixed $override): bool
+    {
+        return is_array($default)
+            && is_array($override)
+            && ! array_is_list($default)
+            && ! array_is_list($override);
     }
 
     /** @return array<string, array> */

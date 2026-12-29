@@ -1,0 +1,27 @@
+{
+    "enabled": false,
+    "label": "Google",
+    "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
+    "token_url": "https://oauth2.googleapis.com/token",
+    "scopes": [
+        "openid",
+        "email",
+        "profile"
+    ],
+    "map": {
+        "id": "sub",
+        "email": "email",
+        "email_verified": "email_verified",
+        "name": "name",
+        "avatar": "picture",
+        "locale": "locale"
+    },
+    "button": {
+        "label": "Continue with Google"
+    },
+    "userinfo_url": "https://openidconnect.googleapis.com/v1/userinfo",
+    "issuer": "https://accounts.google.com",
+    "jwks_uri": "https://www.googleapis.com/oauth2/v3/certs",
+    "client_id": "${SOCIAL_LOGIN_TEST_ID}",
+    "client_secret": "${SOCIAL_LOGIN_TEST_SECRET}"
+}

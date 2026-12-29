@@ -1,0 +1,15 @@
+{
+    "enabled": false,
+    "label": "Spotify",
+    "authorize_url": "https://accounts.spotify.com/authorize",
+    "token_url": "https://accounts.spotify.com/api/token",
+    "scopes": [
+        "user-read-email"
+    ],
+    "map": {
+        "id": "id",
+        "email": "email"
+    },
+    "client_id": "${SOCIAL_LOGIN_TEST_ID}",
+    "client_secret": "${SOCIAL_LOGIN_TEST_SECRET}"
+}

@@ -2,6 +2,8 @@
 
 namespace SocialLogin\Http\Controllers;
 
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Contracts\Routing\UrlGenerator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use SocialLogin\Contracts\StateStore;
@@ -21,6 +23,8 @@ final class ApiController
     public function __construct(
         private readonly SocialLoginManager $socialLogin,
         private readonly StateStore $states,
+        private readonly ResponseFactory $responses,
+        private readonly UrlGenerator $urls,
     ) {
     }
 
@@ -34,13 +38,13 @@ final class ApiController
             $providers[] = [
                 'key' => $key,
                 'label' => $provider->config()->label(),
-                'redirect_url' => route('social-login.api.' . $key . '.redirect'),
+                'redirect_url' => $this->urls->route('social-login.api.' . $key . '.redirect'),
                 'callback_method' => $provider->capabilities()->formPost ? 'POST' : 'GET',
                 'capabilities' => $provider->capabilities()->toArray(),
             ];
         }
 
-        return response()->json(['data' => $providers]);
+        return $this->responses->json(['data' => $providers]);
     }
 
     public function redirect(Request $request, string $provider): JsonResponse
@@ -50,7 +54,7 @@ final class ApiController
 
         parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
 
-        return response()->json([
+        return $this->responses->json([
             'data' => [
                 'authorize_url' => $url,
                 'state' => $query['state'] ?? null,
@@ -124,7 +128,7 @@ final class ApiController
     private function respond(callable $work, string $provider): JsonResponse
     {
         try {
-            return response()->json(['data' => $work()->toArray()]);
+            return $this->responses->json(['data' => $work()->toArray()]);
         } catch (Throwable $e) {
             return $this->error($this->code($e), $e->getMessage(), $provider, $this->status($e));
         }
@@ -156,7 +160,7 @@ final class ApiController
 
     private function error(string $code, string $message, string $provider, int $status): JsonResponse
     {
-        return response()->json([
+        return $this->responses->json([
             'error' => [
                 'code' => $code,
                 'message' => $message,

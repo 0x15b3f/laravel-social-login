@@ -1,0 +1,173 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "laravel-social-login",
+    "type": "object",
+    "required": ["providers"],
+    "properties": {
+        "$schema": { "type": "string" },
+        "settings": {
+            "type": "object",
+            "properties": {
+                "routes": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": { "type": "boolean" },
+                        "prefix": { "type": "string" },
+                        "middleware": { "type": "array", "items": { "type": "string" } },
+                        "after_login": { "type": "string" },
+                        "after_failure": { "type": "string" }
+                    }
+                },
+                "api": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": { "type": "boolean" },
+                        "prefix": { "type": "string" },
+                        "middleware": { "type": "array", "items": { "type": "string" } },
+                        "profile_by_token": { "type": "boolean" }
+                    }
+                },
+                "http": {
+                    "type": "object",
+                    "properties": {
+                        "timeout": { "type": "integer" },
+                        "connect_timeout": { "type": "integer" },
+                        "retries": { "type": "integer" },
+                        "user_agent": { "type": "string" }
+                    }
+                },
+                "security": {
+                    "type": "object",
+                    "properties": {
+                        "state_ttl": { "type": "integer" },
+                        "session_key": { "type": "string" },
+                        "allow_http_redirect_uri": { "type": "boolean" },
+                        "allowed_redirect_hosts": { "type": "array", "items": { "type": "string" } }
+                    }
+                },
+                "profile": {
+                    "type": "object",
+                    "properties": {
+                        "require": {
+                            "type": "array",
+                            "items": { "enum": ["email", "phone", "name", "avatar_url"] }
+                        }
+                    }
+                },
+                "identities": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": { "type": "boolean" },
+                        "table": { "type": "string" },
+                        "store_tokens": { "type": "boolean" },
+                        "users": {
+                            "type": "object",
+                            "properties": {
+                                "model": { "type": "string" },
+                                "create": { "type": "boolean" },
+                                "link_by_email": { "type": "boolean" },
+                                "fill": { "type": "object", "additionalProperties": { "type": "string" } }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "providers": {
+            "type": "object",
+            "additionalProperties": { "$ref": "#/definitions/provider" }
+        }
+    },
+    "definitions": {
+        "provider": {
+            "type": "object",
+            "required": ["enabled"],
+            "properties": {
+                "enabled": { "type": "boolean", "description": "The only switch. false means no routes, no button, no API entry." },
+                "label": { "type": "string" },
+                "client_id": { "type": "string" },
+                "client_secret": { "type": ["string", "null"] },
+                "redirect_uri": { "type": ["string", "null"] },
+                "scopes": { "type": "array", "items": { "type": "string" } },
+                "authorize_url": { "type": "string" },
+                "token_url": { "type": "string" },
+                "userinfo_url": { "type": ["string", "null"] },
+                "issuer": { "type": ["string", "null"] },
+                "jwks_uri": { "type": ["string", "null"] },
+                "discovery_url": { "type": ["string", "null"] },
+                "response_mode": { "enum": ["query", "form_post"] },
+                "token_auth": { "enum": ["client_secret_post", "client_secret_basic", "none"] },
+                "token_headers": { "type": "object", "additionalProperties": { "type": "string" } },
+                "token_params": { "type": "object" },
+                "authorize_params": { "type": "object" },
+                "client_secret_jwt": {
+                    "type": "object",
+                    "required": ["key_path", "key_id", "team_id"],
+                    "properties": {
+                        "key_path": { "type": "string" },
+                        "key_id": { "type": "string" },
+                        "team_id": { "type": "string" },
+                        "audience": { "type": "string" },
+                        "algorithm": { "enum": ["ES256"] },
+                        "ttl": { "type": "integer" }
+                    }
+                },
+                "pkce": { "type": "boolean" },
+                "trust_id_token": { "type": "boolean" },
+                "map_from_id_token": { "type": "boolean" },
+                "map": {
+                    "type": "object",
+                    "required": ["id"],
+                    "additionalProperties": { "type": ["string", "null"] }
+                },
+                "userinfo": {
+                    "type": "object",
+                    "properties": {
+                        "method": { "enum": ["GET", "POST"] },
+                        "headers": { "type": "object", "additionalProperties": { "type": "string" } }
+                    }
+                },
+                "email_fallback": {
+                    "type": "object",
+                    "required": ["url"],
+                    "properties": {
+                        "url": { "type": "string" },
+                        "method": { "enum": ["GET", "POST"] },
+                        "headers": { "type": "object" },
+                        "pick": { "type": "object" }
+                    }
+                },
+                "phone": {
+                    "oneOf": [
+                        { "enum": ["unsupported", "optional", "required"] },
+                        {
+                            "type": "object",
+                            "required": ["field"],
+                            "properties": {
+                                "field": { "type": "string" },
+                                "verified": { "type": "boolean" },
+                                "url": { "type": "string" }
+                            }
+                        }
+                    ]
+                },
+                "require": { "type": "array", "items": { "type": "string" } },
+                "extra_user_params": { "type": "object" },
+                "driver": { "type": "string" },
+                "button": {
+                    "oneOf": [
+                        { "type": "boolean" },
+                        {
+                            "type": "object",
+                            "properties": {
+                                "label": { "type": "string" },
+                                "icon": { "type": "string" },
+                                "color": { "type": "string" }
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

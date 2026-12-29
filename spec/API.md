@@ -28,13 +28,9 @@ Package: `0x15b3f/laravel-social-login` · namespace `SocialLogin\` · Laravel 1
 
 One Laravel package that turns any set of OAuth 2.0 / OpenID Connect providers into a single login API, where every provider is a JSON entry, not a class.
 
-Three promises:
+The JSON holds `enabled`, credentials, scopes, endpoints, and the mapping from each provider's payload to a user, so turning a provider on or off is a file edit. Every provider is normalised into one `SocialProfile` before your app sees it, which is what keeps provider names out of your controllers. A field the provider does not return is `null` and is listed in `missing`; nothing is invented to fill it.
 
-1. **The JSON is the control panel.** `enabled`, credentials, scopes, endpoints, and how each provider's payload maps into a user are all in one file. Turning a provider on or off, or adding one, is a file edit.
-2. **One profile shape.** Every provider is normalised into one `SocialProfile` object before your app sees it. Your controllers never branch on the provider name.
-3. **Honest about what each provider gives.** No invented fields. A field the provider does not return is `null` and is listed in `missing`, and the README says which provider returns what.
-
-What it does not do (stated now, repeated in the README):
+What it does not do:
 
 - It does not store or refresh tokens for you unless you turn on the optional identities table.
 - It does not send SMS or verify phone numbers. It tells you the provider did not give one.
@@ -112,7 +108,7 @@ The 9 providers ship as package defaults in `resources/providers/*.json`. Your `
       "after_failure": "/login"
     },
     "api": {
-      "enabled": false,
+      "enabled": true,
       "prefix": "api/social",
       "middleware": ["api"],
       "profile_by_token": false
@@ -147,7 +143,7 @@ The 9 providers ship as package defaults in `resources/providers/*.json`. Your `
 | `settings.routes.middleware` | `["web"]` | Session middleware must be present: state and PKCE live in the session. |
 | `settings.routes.after_login` | `/` | Where the browser lands after a successful web callback. |
 | `settings.routes.after_failure` | `/login` | Where it lands on a failed callback, with the error flashed to `social_login_error`. |
-| `settings.api.enabled` | `false` | Register the JSON API in section 9. |
+| `settings.api.enabled` | `true` | Register the JSON API in section 9. |
 | `settings.api.profile_by_token` | `false` | Adds `GET {prefix}/{provider}/profile`, which accepts a provider access token. Off by default: it makes your server a proxy for that provider's user endpoint. |
 | `settings.security.state_ttl` | `600` | Seconds a state value stays valid, and the lifetime of the PKCE verifier. |
 | `settings.security.allow_http_redirect_uri` | `false` | Allow `http://` redirect URIs. Only for local development. |
@@ -781,6 +777,22 @@ Both are dispatched for the web flow and the API flow, so one listener covers bo
 
 ---
 
+---
+
+## 8.5 How the classes fit together
+
+The structure follows the usual SOLID split, and this is where each part of it shows up:
+
+| Principle | Where it shows in the class map |
+| --- | --- |
+| Single responsibility | `ProviderRepository` only reads the JSON, merges the defaults and resolves placeholders. `Settings` only exposes the settings block with its defaults. `SocialLoginManager` only resolves providers and runs one login from redirect to result. `GenericProvider` composes one flow and holds no provider specifics. `DefaultProfileMapper` only maps. `RouteRegistrar` only registers routes. The controllers only translate HTTP in and out. |
+| Open for extension, closed for modification | A new provider is a JSON entry. A provider that needs more than the engine offers points at its own class through the `driver` key. Nothing in `src/Engine` contains a provider name, so adding one never edits the engine. |
+| Liskov substitution | Every `Provider` implementation can stand in for another. All nine providers run through the same `GenericProvider`, and a custom driver has to satisfy the same contract, including `capabilities()`. No method is stubbed out with an empty body. |
+| Interface segregation | The flow is split into small contracts: `AuthorizationUrlBuilder`, `TokenExchanger`, `ProfileFetcher`, `ClaimsValidator`, `ProfileMapper`, `StateStore`, `ClientSecretProvider`. A class that needs one does not get the other six. |
+| Dependency inversion | `GenericProvider` depends on those contracts, not on the HTTP classes. `SocialLoginServiceProvider` decides which implementation each contract gets. The controllers take `ResponseFactory`, `UrlGenerator` and `Redirector` as dependencies instead of calling the `response()`, `route()` and `redirect()` helpers, so they can run without a booted application. |
+
+Two rules hold across the tree: no class both parses configuration and performs an HTTP call, and no method reaches for a global helper when the same thing can be injected.
+
 ## 9. The HTTP surface
 
 ### 9.1 Web routes (browser login)
@@ -812,7 +824,7 @@ The component renders one anchor per enabled provider, using `button.label`, `bu
 
 ### 9.2 JSON API
 
-Off by default (`settings.api.enabled`). Turn it on for a SPA or a Flutter app. Every route below exists only for enabled providers, under `settings.api.prefix` (`api/social` by default) with `settings.api.middleware`.
+On by default (`settings.api.enabled`), because the app is expected to register users through it. Turn it off for a browser-only install. Every route below exists only for enabled providers, under `settings.api.prefix` (`api/social` by default) with `settings.api.middleware`.
 
 **List providers.** What a client uses to draw its login screen:
 
@@ -1091,58 +1103,35 @@ Machine-readable list of enabled providers with capabilities, for a deploy scrip
 
 ## 14. Tests
 
-The suite runs against mocked provider endpoints; no test needs a real client id, and no test touches the network.
+The suite runs on PHPUnit against mocked provider endpoints. No test needs a real client id and none touches the network. What exists today, file by file:
 
-**JSON toggles** (`tests/Feature/JsonControlTest.php`)
-- A provider with `enabled: false` registers no route: `GET /auth/facebook/redirect` is 404, and `route:list` has no entry.
-- The same provider with `enabled: true` registers both routes and redirects to the right authorize URL with the right `client_id`, `scope` and `state`.
-- `SocialLogin::providers()` and `SocialLogin::buttons()` include only enabled providers, in file order.
-- A provider added only in the test's JSON (Spotify) works end to end with no PHP class for it.
-- `settings.routes.enabled: false` registers nothing.
-- Deep merge: a provider entry that sets only `scopes` keeps the package default endpoints; a list replaces rather than appends.
-- `${ENV}` placeholders resolve, and `${ENV:-fallback}` falls back.
-- An enabled provider with empty credentials throws `MissingCredentialsException` at login, and `social-login:check` exits non-zero.
+**Unit**
 
-**State and PKCE** (`tests/Feature/StateAndPkceTest.php`)
-- A callback with no state, a wrong state, an expired state, or a reused state fails with `invalid_state` and dispatches `LoginFailed`.
-- The verifier sent at the token endpoint hashes to the challenge sent at authorization (S256), asserted against the recorded request.
-- PKCE is sent for X and for any provider with `pkce: true`, and omitted when false.
-- The native `token` endpoint accepts a code plus verifier and rejects a missing verifier.
+| File | Covers |
+| --- | --- |
+| `tests/Unit/PkceTest.php` | verifier shape, S256 challenge against the RFC 7636 vector, two verifiers never match |
+| `tests/Unit/DotPathTest.php` | nested paths, list indexes, Facebook-style string booleans, empty and missing values |
+| `tests/Unit/EnvInterpolatorTest.php` | `${ENV}`, `${ENV:-default}`, arrays, plain strings left alone |
+| `tests/Unit/ProfileMapperTest.php` | plain mapping, an email picked by the fallback call, Microsoft's `preferred_username` fallback, `missing[]` instead of an exception, a phone only from a provider that declares one, Google ignoring a phone in the payload, no id throws, the 17-key JSON shape |
+| `tests/Unit/ProviderRepositoryTest.php` | enabled-only list, app file over package defaults, a provider that exists only in the app file, env placeholders, unknown provider message, settings defaults |
+| `tests/Unit/AppleClientSecretTest.php` | ES256 header and claims, 64-byte raw signature that verifies against the key, reuse inside one request, a missing `.p8` is reported |
+| `tests/Unit/JwksKeySetTest.php` | JWK to PEM produces the matching public key, base64url round trip |
 
-**Signatures and tokens** (`tests/Unit/IdTokenTest.php`, `tests/Unit/AppleSecretTest.php`)
-- A valid `id_token` signed with a generated RSA key and served from a fake JWKS validates; a tampered payload, wrong `iss`, wrong `aud`, expired `exp`, or wrong `nonce` each fail with `invalid_id_token`.
-- An unknown `kid` triggers one JWKS refetch, then fails.
-- The Apple client secret is an ES256 JWT with `iss` = team id, `sub` = client id, `aud` = `https://appleid.apple.com`, and it verifies against the matching public key; the cached value is reused within `ttl`.
+**Feature**
 
-**Providers** (`tests/Feature/Providers/*Test.php`, one per provider)
-- Google: happy path, `email_verified` cast to bool, missing email lands in `missing`.
-- Facebook: happy path; a payload with no email produces `email: null` and does not throw; the nested `picture.data.url` maps to `avatar_url`.
-- GitHub: token endpoint receives `Accept: application/json`; a private-email payload triggers exactly one `/user/emails` call and picks the primary verified address; a list with only unverified addresses yields `null`, never an unverified email.
-- LinkedIn: OIDC claims map, `email_verified` preserved.
-- Apple: the callback arrives as `form_post` and the route accepts POST; the first-login `user` field fills the name; a second login without it still works; `email_verified: "true"` string casts to `true`.
-- Microsoft: `email` missing falls back to `preferred_username`; `mobilePhone` present maps to `phone`; absent leaves it null with no error.
-- X: Basic auth header on the token request, PKCE verifier sent, no email in the profile, `capabilities()->email` is false.
-- GitLab: a self-hosted base URL from the JSON changes all three endpoints.
-- Discord: userinfo mapping.
+| File | Covers |
+| --- | --- |
+| `tests/Feature/RouteRegistrarTest.php` | redirect and callback exist for an enabled provider, nothing for a disabled one, a disabled path answers 404 through the real router, `form_post` adds POST, a query provider stays GET-only, the configured prefix, the API group per provider, the profile route stays off unless asked for, routes off and API off each register nothing |
+| `tests/Feature/ApiControllerTest.php` | `/providers` lists enabled providers only with their redirect URL and capabilities, `form_post` reported as POST, the redirect endpoint returns an authorize URL and a 40-character state that matches the store, a callback without state is a 400 `invalid_state`, a token request without a code is a 422, a disabled provider is refused, the token endpoint returns the 17-field profile from a faked provider, a refused code becomes a 401 `provider_rejected` |
 
-**Profile contract** (`tests/Unit/SocialProfileTest.php`)
-- Every provider fixture maps to a profile with the same 17 keys.
-- `missing` lists exactly the required fields the payload did not have.
-- A payload with no id throws `ProfileMappingException`, and the message names the payload keys but not their values.
+`tests/TestCase.php` builds a container, an event dispatcher, a router, a URL generator and a response factory without booting a Laravel application, and `tests/Support/ArrayStateStore.php` stands in for the session.
 
-**API** (`tests/Feature/ApiTest.php`)
-- `/api/social/providers` lists enabled providers only, with `redirect_url` and `callback_method`.
-- The callback endpoint returns the documented JSON shape, and the error responses match the code table.
-- `api.enabled: false` registers no API routes at all.
+Not covered yet, and listed rather than faked:
 
-**Identities** (`tests/Feature/IdentitiesTest.php`)
-- The same provider identity twice resolves to one user.
-- `create: false` with no match returns no user instead of creating one.
-- `link_by_email` off does not attach to an existing email; on, it attaches only when `email_verified` is true.
-
-Target: around 60 tests. `phpunit.xml` with no network, `Http::fake()` for every provider call.
-
----
+- `IdTokenValidator` against a fake JWKS. The JWK to PEM conversion it depends on is tested, but the signature, issuer, audience and nonce checks are not exercised end to end.
+- The full callback flow through `SocialLoginManager` with a real session store.
+- The identities layer, which needs a database.
+- Anything against a live provider.
 
 ## 15. Package tree as built
 
@@ -1221,17 +1210,15 @@ The Arabic README is a full translation, not a summary, matching `README.ar.md` 
 
 ---
 
-## 17. Decisions for him before code
+## 17. Decisions, settled
 
-1. **Package name.** `0x15b3f/laravel-social-login`, namespace `SocialLogin\`. The alternative is `laravel-social-auth` / `SocialAuth\`. The name is on Packagist and in the namespace, so it should be settled now. My pick: `laravel-social-login`.
-2. **The identities layer (section 11).** On by default and fully built, or built but off by default, or left for v2? My pick: built, off by default, one section in the README. It answers "register and log in in one call" without deciding for him how users are stored.
-3. **The API on by default?** My pick: off by default, because a package that registers `/api/*` routes without being asked is a surprise. One JSON key turns it on.
-4. **Which providers start enabled in the published stub.** My pick: none. Every one ships `false`, so a fresh install registers no routes until he fills credentials, which also means no accidental live login buttons.
-5. **Provider order in the buttons.** File order, so he controls it by moving entries. No sort logic.
+1. Package name: `0x15b3f/laravel-social-login`, namespace `SocialLogin\`. It is on Packagist and in the namespace, so it is fixed from here.
+2. The identities layer is built and off by default. One JSON key turns it on; the README covers the migration and the rules it follows.
+3. The API is on by default, because the app is expected to register users through it. `settings.api.enabled` turns it off.
+4. Every provider ships with `enabled: false` in the published stub, so a fresh install registers no routes and shows no login buttons until credentials are filled in.
+5. Button order follows file order. Moving an entry moves the button.
 
-Once 1 to 5 are answered, the build order is: provider JSON + repository + manager, the generic engine with state and PKCE, id_token validation, the nine provider entries, the web routes, the API, the identities layer, the command, the tests, then both READMEs. The spec is the contract; if the build needs to change it, the spec changes first and he sees the diff.
-
----
+Build order: provider JSON and the repository, the generic engine with state and PKCE, `id_token` validation, the nine entries, the web routes, the API, the identities layer, the commands, the tests, then both READMEs. If the build needs to change this document, the document changes first.
 
 ## 18. Where the endpoint facts came from
 

@@ -1,0 +1,34 @@
+{
+    "settings": {
+        "api": {
+            "enabled": false
+        },
+        "profile": {
+            "require": [
+                "email"
+            ]
+        }
+    },
+    "providers": {
+        "google": {
+            "enabled": true
+        },
+        "github": {
+            "enabled": false,
+            "scopes": [
+                "read:user"
+            ]
+        },
+        "spotify": {
+            "enabled": true,
+            "client_id": "${SOCIAL_LOGIN_TEST_ID}",
+            "authorize_url": "https://accounts.spotify.com/authorize"
+        },
+        "apple": {
+            "enabled": true
+        },
+        "facebook": {
+            "enabled": false
+        }
+    }
+}

@@ -304,7 +304,7 @@ php artisan social-login:providers --json
 composer test
 ```
 
-The suite runs against mocked provider endpoints, so it needs no real credentials and no network.
+The suite runs against mocked provider endpoints, so it needs no real credentials and no network. It covers the JSON repository and its merge rules, the profile mapper, PKCE, Apple's client secret, the router (which routes exist for which provider), the API responses, and the token exchange with a faked provider.
 
 ## Known gaps
 
@@ -314,6 +314,7 @@ The suite runs against mocked provider endpoints, so it needs no real credential
 - No token storage or refresh persistence unless the identities layer is on.
 - No OAuth 1.0, no Telegram, no WhatsApp, no provider that needs a custom signature without a driver class.
 - No account linking screen and no "unlink provider" endpoint.
+- The tests exercise the router, the controllers and the engine directly. They have not been run inside a booted Laravel application yet, so the first `composer install` in a real app is that first run.
 - Facebook's Graph version is pinned in the JSON. Bump it when Facebook retires v25.0 in July 2028.
 
 ## License

@@ -1,0 +1,16 @@
+{
+    "enabled": false,
+    "authorize_url": "https://appleid.apple.com/auth/authorize",
+    "token_url": "https://appleid.apple.com/auth/token",
+    "response_mode": "form_post",
+    "scopes": [
+        "name",
+        "email"
+    ],
+    "map": {
+        "id": "sub",
+        "email": "email"
+    },
+    "client_id": "${SOCIAL_LOGIN_TEST_ID}",
+    "client_secret": "${SOCIAL_LOGIN_TEST_SECRET}"
+}
