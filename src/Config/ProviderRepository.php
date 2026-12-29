@@ -60,6 +60,12 @@ final class ProviderRepository
         return $this->path;
     }
 
+    /** A fresh install has not published the file yet, and that is not an error. */
+    public function exists(): bool
+    {
+        return is_file($this->path);
+    }
+
     /** @return array{settings: array, providers: array<string, ProviderConfig>} */
     private function load(): array
     {

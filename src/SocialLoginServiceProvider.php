@@ -85,9 +85,13 @@ class SocialLoginServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $registrar = new RouteRegistrar($this->app['router'], $this->app->make(ProviderRepository::class));
-        $registrar->web();
-        $registrar->api();
+        $repository = $this->app->make(ProviderRepository::class);
+
+        if ($repository->exists()) {
+            $registrar = new RouteRegistrar($this->app['router'], $repository);
+            $registrar->web();
+            $registrar->api();
+        }
 
         $this->loadViewsFrom(__DIR__ . '/../resources/views', 'social-login');
 

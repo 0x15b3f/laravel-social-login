@@ -53,6 +53,23 @@ class ProviderRepositoryTest extends TestCase
         $this->repository()->get('linkedin');
     }
 
+    public function test_a_fresh_install_without_the_file_is_not_an_error(): void
+    {
+        $repository = new ProviderRepository(path: '/nowhere/social-login.json', defaultsPath: __DIR__ . '/../fixtures/providers');
+
+        $this->assertFalse($repository->exists());
+    }
+
+    public function test_reading_a_missing_file_says_where_it_looked(): void
+    {
+        $repository = new ProviderRepository(path: '/nowhere/social-login.json', defaultsPath: __DIR__ . '/../fixtures/providers');
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessageMatches('/social-login.json/');
+
+        $repository->enabled();
+    }
+
     public function test_settings_fall_back_to_the_documented_defaults(): void
     {
         $settings = $this->repository()->settings();
